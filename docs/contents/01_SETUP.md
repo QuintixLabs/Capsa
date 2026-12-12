@@ -60,6 +60,16 @@ npm run preview
 
 The finished site ends up in `dist/`, and `preview` shows it. This is what visitors get, so the toolbox isn't there. Don't edit anything in `dist/`, the next build replaces it.
 
+## Capsa in a subfolder
+
+On your own server, Capsa can be part of another site, like `example.com/media/`. Tell it which folder that is in `capsa.config.json`:
+
+```json
+"base": "/media/"
+```
+
+GitHub Pages sets this by itself, and the other hosts don't need it.
+
 ## Where things are
 
 ```

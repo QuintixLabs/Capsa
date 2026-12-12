@@ -121,11 +121,7 @@ Yes. Anyone with the link can open and download them, even if your copy on GitHu
 <summary><strong>Do I need to change any settings?</strong></summary>
 <p></p>
 
-Usually not, Capsa knows which host it's on. Edit `capsa.config.json` only if:
-
-- you want another name in the browser tab: `"title": "My files"`
-- you're on Cloudflare's paid plan with more than 20,000 files: add `"plan": "paid"`
-- you use your own server and Capsa is in a subfolder, like `example.com/files/`: `"base": "/files/"`
+Usually not, Capsa knows which host it's on. If you want another name in the browser tab, change [`title`](capsa.config.json#L2), and if you're on Cloudflare's paid plan and have more than 20,000 files, change [`plan`](capsa.config.json#L7) from `"free"` to `"paid"`. Both are in [`capsa.config.json`](capsa.config.json).
 
 </details>
 
