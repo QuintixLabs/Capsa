@@ -56,7 +56,7 @@ function normalize(input) {
     '"plan" must be "free" or "paid" (your plan on the host: it changes Cloudflare\'s file limit and Vercel\'s CLI limit).');
 
   for (const [name, url] of Object.entries(config.links)) {
-    expect(url === null || typeof url === 'string', `"links.${name}" must be a URL or null.`);
+    expect(!url || /^https?:\/\//.test(url), `"links.${name}" must be a full link like "https://example.com", or empty to hide it.`);
   }
 
   config.base = normalizeBase(config.base);

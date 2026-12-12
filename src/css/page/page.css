@@ -132,13 +132,15 @@ body:has(.loader) .site-footer {
   gap: 0.4rem;
 }
 
+/* Looks like the text around it until you hover. */
 .footer-credit a {
-  color: var(--text-muted);
+  color: inherit;
 }
 
 .footer-credit a:hover {
   color: var(--text-strong);
 }
+
 .footer-dot {
   color: var(--border-strong);
 }

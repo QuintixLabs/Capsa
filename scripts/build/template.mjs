@@ -5,7 +5,7 @@
 
 import { APP_DIR } from '../shared/paths.mjs';
 
-// Footer icons Capsa knows about. Anything else in "links" is ignored.
+// The site owner's links in the footer. Empty ones don't show.
 const LINK_ICONS = {
   github: { label: 'GitHub', icon: 'github.svg' },
   kofi: { label: 'Ko-fi', icon: 'kofi.svg' }
