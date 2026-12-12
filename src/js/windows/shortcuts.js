@@ -10,35 +10,28 @@ import { createModal } from './modal.js';
 const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform);
 const MOD = IS_MAC ? '⌘' : 'Ctrl';
 
+// Only what people wouldn't guess.
 const GROUPS = [
   ['Moving around', [
     [['↑', '↓'], 'Move through the list'],
     [['Home', 'End'], 'First or last item'],
-    [['Enter'], 'Open'],
+    [['→', 'Enter'], 'Open'],
     [['←', 'Backspace'], 'Go up a folder'],
-    [IS_MAC ? ['⌘', '['] : ['Alt', '←'], 'Back to where you were']
+    [['H', 'J', 'K', 'L'], 'Same as the arrows']
+  ]],
+  ['Files and search', [
+    [['Space'], 'Quick look'],
+    [['C'], 'Copy link'],
+    [['/'], 'Search everywhere'],
+    [['Tab'], 'Complete the path']
   ]],
   ['Picking files', [
     [[`${MOD} + click`], 'Pick one'],
-    [['Click'], 'Pick more, once one is picked'],
     [[`${MOD} + drag`], 'Pick many'],
     [['Shift + click'], 'Pick a range'],
-    [[MOD, 'Enter'], 'Pick the highlighted item'],
-    [[MOD, 'A'], 'Pick everything'],
+    [['X', `${MOD} + Enter`], 'Pick the highlighted item'],
+    [[`${MOD} + A`], 'Pick everything'],
     [['Esc'], 'Unpick everything']
-  ]],
-  ['Files', [
-    [['Space'], 'Quick look'],
-    [['←', '→'], 'Previous or next, in quick look'],
-    [['C'], 'Copy link']
-  ]],
-  ['Search', [
-    [['/'], 'Search everywhere'],
-    [['Tab'], 'Complete the path'],
-    [['Esc'], 'Close search']
-  ]],
-  ['General', [
-    [['?'], 'Show this list']
   ]]
 ];
 
