@@ -13,25 +13,23 @@ const MOD = IS_MAC ? '⌘' : 'Ctrl';
 // Only what people wouldn't guess.
 const GROUPS = [
   ['Moving around', [
-    [['↑', '↓'], 'Move through the list'],
+    [['↑', '↓', 'K', 'J'], 'Move through the list'],
     [['Home', 'End'], 'First or last item'],
-    [['→', 'Enter'], 'Open'],
-    [['←', 'Backspace'], 'Go up a folder'],
-    [['H', 'J', 'K', 'L'], 'Same as the arrows']
+    [['→', 'L', 'Enter'], 'Open'],
+    [['←', 'H', 'Backspace'], 'Go up a folder']
   ]],
   ['Files and search', [
-    [['Space'], 'Quick look'],
+    [['Space'], 'Quick look at a file'],
     [['C'], 'Copy link'],
     [['/'], 'Search everywhere'],
     [['Tab'], 'Complete the path']
   ]],
   ['Picking files', [
-    [[`${MOD} + click`], 'Pick one'],
-    [[`${MOD} + drag`], 'Pick many'],
-    [['Shift + click'], 'Pick a range'],
-    [['X', `${MOD} + Enter`], 'Pick the highlighted item'],
-    [[`${MOD} + A`], 'Pick everything'],
-    [['Esc'], 'Unpick everything']
+    [[`${MOD} + click`, 'X'], 'Pick one'],
+    [[`${MOD} + drag`], 'Pick by dragging'],
+    [['Shift + click'], 'Pick everything in between'],
+    [[`${MOD} + A`], 'Pick all'],
+    [['Esc'], 'Unpick all']
   ]]
 ];
 
