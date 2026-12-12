@@ -22,11 +22,16 @@ const base = document.querySelector('meta[name="capsa-base"]')?.content || '/';
 const app = document.getElementById('app');
 setToastBase(base);
 
+let openedAt = 0; // when the last folder opened
+
 start();
 
-// Clicking fast counts as a double-click, which would select the text under the mouse.
+// Clicking fast through folders counts as a double-click, which would select text.
+// Right after a folder opens, the mouse can be over anything.
 document.addEventListener('mousedown', (event) => {
-  if (event.detail > 1 && !event.target.closest('input, dialog')) event.preventDefault();
+  if (event.detail < 2 || event.target.closest('input, dialog')) return;
+  const justOpened = performance.now() - openedAt < 500;
+  if (justOpened || event.target.closest('.directory-table, .path-title')) event.preventDefault();
 });
 
 async function start() {
@@ -103,6 +108,7 @@ async function start() {
   // ------------------------------------------------------------
 
   function render({ startedAt, navigated, popped }) {
+    openedAt = performance.now();
     if (listing) spots.set(current.join('/'), { name: keyboard.activeName(), scrollY: window.scrollY });
 
     const { segments, trailingSlash } = router.current();

@@ -172,6 +172,13 @@ button.footer-icon {
   font: inherit;
 }
 
+/* Phones have no keyboard, so no shortcuts button. */
+@media (hover: none) and (pointer: coarse) {
+  #shortcuts-button {
+    display: none;
+  }
+}
+
 /* Hover: the (white) icon goes from faint to full. No box. */
 .footer-icon:hover,
 .footer-icon[aria-expanded="true"] {

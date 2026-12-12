@@ -26,6 +26,15 @@
   animation: fade-in 140ms ease-out;
 }
 
+/* The footer is centered on phones, so the menu is too. */
+@media (max-width: 480px) {
+  .dev-menu {
+    right: auto;
+    left: calc(50% - 6.25rem);
+    width: 12.5rem;
+  }
+}
+
 .dev-menu.is-closing {
   animation: fade-out 130ms ease-in forwards;
 }

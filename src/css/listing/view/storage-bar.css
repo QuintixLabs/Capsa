@@ -105,14 +105,16 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 1.15rem;
-  height: 1.15rem;
+  /* Whole pixels keep the icon sharp. The margin takes back the extra click area. */
+  width: 22px;
+  height: 22px;
+  margin: -4px -4px -4px 0;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: none;
   cursor: pointer;
-  opacity: 0.55;
+  opacity: 0.65;
   transition: opacity 160ms ease;
 }
 

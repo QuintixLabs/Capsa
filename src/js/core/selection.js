@@ -93,7 +93,7 @@ export function createSelection({ onChange }) {
       if ((event.ctrlKey || event.metaKey || event.shiftKey) && event.target.closest('tbody tr.row')) event.preventDefault();
     });
 
-    attachDrag(table, () => { suppressClicksUntil = performance.now() + 80; });
+    const slide = attachDrag(table, () => { suppressClicksUntil = performance.now() + 80; });
 
     table.addEventListener('click', (event) => {
       if (performance.now() < suppressClicksUntil) {
@@ -114,8 +114,8 @@ export function createSelection({ onChange }) {
       if (event.target.closest('button')) return;
 
       const pick = skipClick || event.ctrlKey || event.metaKey || event.shiftKey
-        // On phones, once something is picked, taps keep picking (like a photo gallery).
-        || (selected.size > 0 && matchMedia('(hover: none)').matches);
+        // Once something is picked, clicks keep picking. Enter (detail 0) still opens.
+        || (selected.size > 0 && event.detail > 0);
       if (!pick) return;
       event.preventDefault();
       event.stopPropagation();
@@ -126,11 +126,13 @@ export function createSelection({ onChange }) {
 
     table.addEventListener('pointerdown', (event) => {
       if (event.pointerType !== 'touch') return;
+      skipClick = false;
       const row = event.target.closest('tr.row');
       if (!row || row.dataset.parent !== undefined || event.target.closest('.row-check, button')) return;
       pressStart = { x: event.clientX, y: event.clientY };
       pressTimer = setTimeout(() => {
         skipClick = true; // the tap that ends this long-press shouldn't also open the row
+        slide(row, pressStart);
         toggle(row);
         navigator.vibrate?.(10);
       }, LONG_PRESS_MS);
@@ -151,7 +153,7 @@ export function createSelection({ onChange }) {
   // Drag to pick
   // ------------------------------------------------------------
 
-  // Ctrl + drag, or a drag that starts on a checkbox.
+  // Ctrl + drag, or a drag that starts on a checkbox. On phones: hold a row, then slide.
   function attachDrag(table, onDragEnd) {
     const EDGE = 48; // px from the top/bottom of the window where it starts scrolling
     let drag = null;
@@ -165,6 +167,10 @@ export function createSelection({ onChange }) {
       if (!fromCheckbox && !(event.ctrlKey || event.metaKey)) return; // plain drags stay plain
       // No text highlighting or link dragging while sweeping over rows. Clicks still work.
       event.preventDefault();
+      begin(row, { x: event.clientX, y: event.clientY });
+    });
+
+    function begin(row, pointer, touch = false) {
       const rows = getRows();
       drag = {
         start: row,
@@ -172,9 +178,10 @@ export function createSelection({ onChange }) {
         on: !selected.has(row),
         before: new Map(rows.map((r) => [r, selected.has(r)])),
         started: false,
-        pointer: { x: event.clientX, y: event.clientY }
+        touch,
+        pointer
       };
-    });
+    }
 
     function sweepTo(hit) {
       const row = hit?.row;
@@ -188,7 +195,7 @@ export function createSelection({ onChange }) {
       const a = drag.rows.indexOf(drag.start);
       const b = drag.rows.indexOf(row);
       const [lo, hi] = a < b ? [a, b] : [b, a];
-      const none = hit.off && row === drag.start;
+      const none = hit.off && row === drag.start && !drag.touch;
       drag.rows.forEach((r, i) => set(r, !none && i >= lo && i <= hi ? drag.on : drag.before.get(r)));
       drag.current = row;
       anchor = row;
@@ -241,6 +248,21 @@ export function createSelection({ onChange }) {
     document.addEventListener('mousemove', onMove);
     document.addEventListener('mouseup', finish);
     window.addEventListener('blur', finish);
+
+    // After holding a row, the finger picks instead of scrolling.
+    table.addEventListener('touchmove', (event) => {
+      if (!drag?.touch) return;
+      event.preventDefault();
+      onMove(event.touches[0]);
+    }, { passive: false });
+    table.addEventListener('touchend', finish);
+    table.addEventListener('touchcancel', finish);
+    // Phones can pick up a link you hold, like a file on a desktop.
+    table.addEventListener('dragstart', (event) => {
+      if (drag?.touch) event.preventDefault();
+    });
+
+    return (row, pointer) => begin(row, pointer, true);
   }
 
   return {

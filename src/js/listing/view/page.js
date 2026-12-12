@@ -106,7 +106,7 @@ export function renderListing(root, options) {
   // Top right, next to Filter: ticks everything shown, or clears it.
   const selectAll = rows.length
     ? el('label', { class: 'tool-button select-all', title: `${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl'}+A` },
-        el('input', { type: 'checkbox', id: 'select-all', class: 'check' }),
+        el('input', { type: 'checkbox', id: 'select-all', class: 'check', 'aria-label': 'Select all' }),
         el('span', {}, 'Select all'))
     : null;
   // Not preventDefault: a canceled click would put the old tick back. main.js sets the real state.

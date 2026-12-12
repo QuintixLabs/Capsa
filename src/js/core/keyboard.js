@@ -10,6 +10,7 @@ export function createKeyboard({ app, base, router, selection, onSearch, onShort
   let active = null;
   let pointer = null; // last real mouse position
   let usingKeyboard = false;
+  let touching = false; // fingers don't hover, so they never highlight a row
 
   const rows = () => [...app.querySelectorAll('tbody tr.row')].filter((row) => !row.hidden);
 
@@ -58,7 +59,16 @@ export function createKeyboard({ app, base, router, selection, onSearch, onShort
   // Mouse
   // ------------------------------------------------------------
 
-  document.addEventListener('mousemove', (event) => {
+  document.addEventListener('pointerdown', (event) => {
+    touching = event.pointerType === 'touch';
+    if (!touching) return;
+    pointer = null;
+    usingKeyboard = false;
+    setActive(null);
+  });
+  // Not mousemove: phones send a fake one after every tap.
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
     // Browsers sometimes send a mousemove without the mouse moving (after a scroll). Ignore those.
     if (pointer && pointer.x === event.clientX && pointer.y === event.clientY) return;
     pointer = { x: event.clientX, y: event.clientY };
@@ -128,7 +138,9 @@ export function createKeyboard({ app, base, router, selection, onSearch, onShort
       segments = newSegments;
       active = null;
       const keep = selectName != null && rows().find((row) => row.dataset.name === selectName);
-      if (keep) {
+      if (keep && touching) {
+        keep.scrollIntoView({ block: 'nearest' });
+      } else if (keep) {
         usingKeyboard = true;
         setActive(keep, { scroll: true });
       } else {

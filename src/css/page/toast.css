@@ -88,8 +88,9 @@
 }
 
 @media (max-width: 640px) {
+  /* As wide as the selection bar, so they line up. */
   .toasts {
-    right: 50%;
-    transform: translateX(50%);
+    right: 1rem;
+    width: calc(100% - 2rem);
   }
 }

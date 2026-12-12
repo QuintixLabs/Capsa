@@ -73,6 +73,13 @@
   transition: opacity 140ms ease;
 }
 
+/* No keyboard, no hint. */
+@media (hover: none) and (pointer: coarse) {
+  .search::after {
+    display: none;
+  }
+}
+
 /* The X replaces the "/" hint once there is text. */
 .search-clear {
   position: absolute;

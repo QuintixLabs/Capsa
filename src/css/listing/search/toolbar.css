@@ -7,7 +7,6 @@
    Toolbar
    ------------------------------------------------------------ */
 
-/* On narrow screens the search box gets its own row. */
 .toolbar {
   margin: 0 0 0.9rem;
   display: flex;
@@ -60,13 +59,26 @@
   user-select: none;
 }
 
-@media (max-width: 480px) {
+/* Small screens: one row, and the buttons are only icons. */
+@media (max-width: 640px) {
+  .toolbar {
+    flex-wrap: nowrap;
+  }
+
+  .toolbar .search {
+    flex-basis: 0;
+  }
+
   .tool-button span:not(.filter-badge) {
-    display: none; /* just the icon on small phones */
+    display: none;
   }
 
   .tool-button {
     padding: 0;
+  }
+
+  .tool-button.is-on {
+    padding: 0 0.6rem;
   }
 }
 

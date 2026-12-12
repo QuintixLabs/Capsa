@@ -27,7 +27,8 @@ export function createTypeFilter({ base, counts, onChange }) {
     class: 'tool-button',
     'aria-haspopup': 'true',
     'aria-expanded': 'false',
-    title: 'Filter by type'
+    title: 'Filter by type',
+    'aria-label': 'Filter by type'
   }, uiIcon(base, 'filter'), el('span', {}, 'Filter'), badge);
 
   const boxes = new Map();

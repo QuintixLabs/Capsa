@@ -19,7 +19,8 @@ const GROUPS = [
     [IS_MAC ? ['⌘', '['] : ['Alt', '←'], 'Back to where you were']
   ]],
   ['Picking files', [
-    [[`${MOD} + click`], 'Pick one more'],
+    [[`${MOD} + click`], 'Pick one'],
+    [['Click'], 'Pick more, once one is picked'],
     [[`${MOD} + drag`], 'Pick many'],
     [['Shift + click'], 'Pick a range'],
     [[MOD, 'Enter'], 'Pick the highlighted item'],

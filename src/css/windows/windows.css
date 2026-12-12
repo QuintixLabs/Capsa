@@ -163,33 +163,3 @@
   text-align: center;
   color: var(--text);
 }
-
-/* ------------------------------------------------------------
-   Host limits
-   ------------------------------------------------------------ */
-
-/* The "?" next to the storage line: a host's limits in plain words. */
-.host-rules {
-  width: min(30rem, calc(100% - 2rem));
-}
-
-.host-rules-list {
-  display: grid;
-  gap: 0.85rem;
-  margin: 0;
-  padding: 1rem 1.15rem 1.15rem;
-}
-
-.host-rule dt {
-  margin-bottom: 0.2rem;
-  color: var(--text-strong);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.host-rule dd {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}

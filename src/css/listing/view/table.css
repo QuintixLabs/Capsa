@@ -239,6 +239,13 @@ body.is-drag-picking {
   .copy-button {
     opacity: 0.45;
   }
+
+  /* Holding a row picks it, so no text selection or link preview. */
+  .directory-table .row {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
 }
 
 .icon {
@@ -253,9 +260,124 @@ body.is-drag-picking {
   text-align: center;
 }
 
+/* ------------------------------------------------------------
+   Small screens
+   ------------------------------------------------------------ */
+
+/* The size and date go under the name, in small text. */
 @media (max-width: 640px) {
-  .directory-table .col-size,
-  .directory-table .col-date {
+  .directory-table,
+  .directory-table thead,
+  .directory-table tbody,
+  .empty-row,
+  .empty-row td {
+    display: block;
+  }
+
+  .directory-table thead {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .directory-table thead tr {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .directory-table th,
+  .directory-table td,
+  .directory-table .other-results tr:first-child td {
+    border: 0;
+  }
+
+  .directory-table .empty-row td {
+    max-width: none;
+  }
+
+  .directory-table thead .col-size,
+  .directory-table thead .col-date {
+    width: auto;
+  }
+
+  .directory-table th.col-actions {
     display: none;
+  }
+
+  /* Always room for the arrow, so the labels stay put. */
+  .sort-arrow {
+    width: 0.7rem;
+  }
+
+  .directory-table .row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 2.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .directory-table tbody:last-of-type tr:last-child {
+    border-bottom: 0;
+  }
+
+  .other-results tr:first-child {
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .directory-table .row td:first-child {
+    grid-area: 1 / 1 / 2 / 3;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    padding: 0.55rem 0.6rem 0;
+  }
+
+  /* Starts where the name starts. */
+  .directory-table .row .col-size {
+    grid-area: 2 / 1;
+    width: auto;
+    padding: 0.15rem 0 0.55rem 3.55rem;
+  }
+
+  .directory-table .row .col-date {
+    grid-area: 2 / 2;
+    width: auto;
+    padding: 0.15rem 0 0.55rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .directory-table .row .col-size,
+  .directory-table .row .col-date {
+    color: var(--text-faint);
+    font-size: 0.78rem;
+  }
+
+  .directory-table .row .col-date::before {
+    content: "·";
+    margin: 0 0.35rem;
+  }
+
+  .directory-table .row .col-actions {
+    grid-area: 1 / 3 / 3 / 4;
+    display: grid;
+    align-items: center;
+    justify-content: end;
+  }
+
+  .directory-table .row[data-parent] td:first-child {
+    padding-bottom: 0.55rem;
+  }
+
+  .directory-table .row[data-parent] td:not(:first-child) {
+    display: none;
+  }
+}
+
+/* The smallest phones have no room to spare. */
+@media (max-width: 359px) {
+  .directory-table thead tr {
+    gap: 0;
+  }
+
+  .sort-button {
+    gap: 0.2rem;
   }
 }

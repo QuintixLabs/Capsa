@@ -6,7 +6,9 @@
 import { el } from '../../shared/dom.js';
 import { formatBytes } from '../../shared/format.js';
 import { uiIcon } from '../../shared/icons.js';
-import { openHostLimits } from '../../windows/host-limits.js';
+
+// Every host's limits, in one place.
+const LIMITS_URL = 'https://github.com/QuintixLabs/Capsa#-best-place-to-host';
 
 // Colors change as the site fills up: grey, then amber from 80%, red from 95%.
 const HIGH = 0.8;
@@ -22,10 +24,8 @@ let filledOnce = false;
 export function renderStorage(host, counts, base = '/') {
   if (!host) return null;
   const reading = measure(host, counts);
-  const help = host.rules?.length
-    ? el('button', { type: 'button', class: 'storage-help', 'aria-label': `Limits on ${host.name}`, title: `Limits on ${host.name}`, onclick: () => openHostLimits(host, base) },
-        uiIcon(base, 'help'))
-    : null;
+  const help = el('a', { class: 'storage-help', href: LIMITS_URL, target: '_blank', rel: 'noreferrer', 'aria-label': `Limits on ${host.name}`, title: `Limits on ${host.name}` },
+    uiIcon(base, 'help'));
 
   // No total to fill toward (Vercel): just the per-file limit, no bar.
   if (!reading) {
