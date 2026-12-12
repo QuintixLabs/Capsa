@@ -15,7 +15,7 @@
 
 ## 💡 What is it for?
 
-Put your images, videos and downloads online for free, and use their links anywhere: your website, blog, app or README.
+Put your images, videos and downloads online for free, and use their links anywhere: your website, blog or app.
 
 For example, your blog is on Netlify, where every image uses up your monthly limit. Put the images on Capsa instead, copy their links and use them in your blog:
 
@@ -55,7 +55,7 @@ That's it. Your site updates by itself every time you add files.
 >
 > Visitors can only look at files and download them. If you want to upload, rename or delete files from your browser, use [File Browser](https://github.com/filebrowser/filebrowser) or something similar instead.
 
-This puts your site on Cloudflare without a copy on GitHub. You need [Node.js](https://nodejs.org), [Git](https://git-scm.com) and a free [Cloudflare](https://dash.cloudflare.com/sign-up) account.
+This puts your site on Cloudflare without a copy on GitHub. You need [Node.js](https://nodejs.org) 24 or newer, [Git](https://git-scm.com) and a free [Cloudflare](https://dash.cloudflare.com/sign-up) account.
 
 ```sh
 git clone https://github.com/QuintixLabs/Capsa.git
@@ -81,12 +81,12 @@ The numbers are for the free plans.
 
 | Host | Rating | Downloads | Biggest file | Space | Good to know |
 |---|:---:|---|---|---|---|
-| **Cloudflare** | ★★★★★ | Unlimited | 25 MB | 20,000 files | The best choice for most people |
-| **Vercel** | ★★★★☆ | 100 GB a month | 100 MB | About 1 GB | Better if you have big files |
+| **Cloudflare** | ★★★★★ | Unlimited | 25 MB | 20,000 files | The best choice for most people. Videos and music get 100,000 requests a day |
+| **Vercel** | ★★★★☆ | 100 GB a month | 100 MB | About 10 GB | Better if you have big files |
 | **GitHub Pages** | ★★★☆☆ | 100 GB a month | 100 MB | 1 GB | One extra step, and your copy has to be public |
 | **Netlify** | ★★☆☆☆ | About 15 GB a month | 10 MB advised | 54,000 files per folder | Your site is paused when you use it up |
 
-Hosts change their limits sometimes, so check theirs before you upload a lot.
+Capsa's own files count too: a page for each folder, plus about 70 more. Hosts change their limits sometimes, so check theirs before you upload a lot.
 
 ## 🔄 Updating
 
@@ -100,6 +100,14 @@ Your files and your settings stay as they are.
 Delete the project on your host, then delete your copy of Capsa. Keep your `files` folder if you still need what's in it.
 
 ## ❓ FAQ
+
+<details>
+<summary><strong>Why not just use a GitHub repo?</strong></summary>
+<p></p>
+
+For a few images, a repo is fine. Capsa is for when your websites or other people load your files: videos and PDFs open instead of downloading, you can use your own domain, and visitors get a page with search and previews.
+
+</details>
 
 <details>
 <summary><strong>Can other people see my files?</strong></summary>

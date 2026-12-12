@@ -67,6 +67,7 @@ capsa.config.json       your settings
 files/                  your files (not committed)
 src/
   index.html            the page template
+  cloudflare/           sends videos in pieces, so they play on iPhones
   css/                  same folders as js/, joined into one capsa.css when building
   js/
     main.js             starts everything
@@ -75,7 +76,7 @@ src/
       view/             the folder page: path, rows, storage bar, selection bar
       search/           the search box and the Filter button
       download/         makes zips while the browser downloads them
-    windows/            shortcuts, host limits, quick look
+    windows/            shortcuts, quick look
     page/               toasts, 404, load time
     dev/                the dev toolbox, only in `npm run dev`
     shared/             small helpers the other files use

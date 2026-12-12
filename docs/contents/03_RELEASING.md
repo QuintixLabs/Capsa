@@ -123,7 +123,7 @@ To make the notes again, delete the draft first, then run the workflow.
 
 ## Checking the host limits
 
-Hosts change their limits sometimes. The links to each one are at the top of `scripts/hosts/hosts.mjs`. If a number changed, update it there, in `scripts/hosts/page-info.mjs` (the text in the "?" window) and in the README.
+Hosts change their limits sometimes. The links to each one are at the top of `scripts/hosts/hosts.mjs`. If a number changed, update it there and in the README. The "?" next to the storage bar opens that part of the README.
 
 ## Version numbers
 
