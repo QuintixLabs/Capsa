@@ -1,0 +1,92 @@
+/* ============================================================
+   css/core/theme.css
+   Colors, the font and the fades.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Colors and sizes
+   ------------------------------------------------------------ */
+
+:root {
+  --bg: #09090b;
+  --panel: #0e0e10;
+  --panel-raised: #121216;
+  --input: #0c0c0f;
+  --hover: #141418;
+  --active: #17171c;
+  --border: #1f1f22;
+  --border-strong: #3a3a3f;
+
+  --text: #e8e8e8;
+  --text-strong: #f1f1f1;
+  --text-muted: #b3b3b8;
+  --text-soft: #c4c4c9;
+  --text-faint: #7d7d84;
+
+  --link: #c7d7ff;
+  --link-hover: #e2e9ff;
+  --mark: rgba(199, 215, 255, 0.16);
+  --picked: rgba(199, 215, 255, 0.06);
+  --picked-active: rgba(199, 215, 255, 0.1);
+
+  --scrollbar: #26262b;
+  --scrollbar-hover: #36363d;
+
+  --radius: 10px;
+  --radius-sm: 8px;
+  --width: 820px;
+
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  /* Only for showing text files in quick look: the system's own monospace font. */
+  --font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  font-family: var(--font);
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ------------------------------------------------------------
+   Font
+   ------------------------------------------------------------ */
+
+/* License: fonts/OFL.txt. The path starts at the finished css/capsa.css. */
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------
+   Fades
+   ------------------------------------------------------------ */
+
+/* With "reduce motion" on, things only fade. */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+@keyframes fade-out {
+  to { opacity: 0; transform: translateY(4px); }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+}
+
+@keyframes backdrop-out {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+
+  @keyframes fade-out {
+    to { opacity: 0; }
+  }
+}

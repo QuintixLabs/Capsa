@@ -1,0 +1,88 @@
+name: Bug Report
+description: Create a report to help us improve
+labels: ["bug"]
+
+body:
+  - type: checkboxes
+    attributes:
+      label: Already reported? *
+      description: Before reporting a bug, check if it already exists in the open or closed issues.
+      options:
+        - label: I have searched the existing open and closed issues.
+          required: true
+
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where does it happen?
+      description: The place where you saw the bug.
+      options:
+        - On my computer (npm run dev or npm run build)
+        - Cloudflare
+        - GitHub Pages
+        - Netlify
+        - Vercel
+        - My own server
+        - Somewhere else
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: Your browser and system
+      description: If the build is what fails, add your Node.js version too (node --version).
+      placeholder: "Chrome, Windows 11 · Safari, iPhone · Node.js 22, Ubuntu 24.04"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Capsa version
+      description: Find it at the bottom of the page, next to "Powered by Capsa". If it's not the latest, update first and check if the bug is still there.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: desc
+    attributes:
+      label: Describe the bug
+      description: "What went wrong?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: "How can someone else reproduce the issue? A link to your site helps a lot, if it's public."
+    validations:
+      required: true
+
+  - type: textarea
+    id: beh
+    attributes:
+      label: Expected behavior
+      description: "A clear and concise description of what you expected to happen."
+    validations:
+      required: false
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Build output
+      description: If the build failed or showed a warning, paste what it printed. On a host, it's in the build log. Remove file names you want to keep private.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Images, Videos
+      description: |
+        Anything that can help. Please always ATTACH and not paste them.
+    validations:
+      required: false

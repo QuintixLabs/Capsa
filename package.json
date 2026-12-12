@@ -1,0 +1,22 @@
+{
+  "name": "capsa",
+  "version": "0.1.0",
+  "description": "A tiny, free file index for static hosts.",
+  "type": "module",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "repository": "github:QuintixLabs/Capsa",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:cloudflare": "node scripts/dev.mjs --host=cloudflare",
+    "dev:github-pages": "node scripts/dev.mjs --host=github-pages",
+    "dev:netlify": "node scripts/dev.mjs --host=netlify",
+    "dev:vercel": "node scripts/dev.mjs --host=vercel",
+    "deploy:cloudflare": "node scripts/build.mjs --host=cloudflare && npx wrangler deploy"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}

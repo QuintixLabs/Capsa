@@ -1,0 +1,66 @@
+// ============================================================
+// scripts/shared/config.mjs
+// Reads and checks capsa.config.json.
+// ============================================================
+
+import { promises as fs } from 'node:fs';
+import { CONFIG_PATH } from './paths.mjs';
+
+const DEFAULTS = {
+  title: 'Capsa',
+  files: 'files',
+  base: '/',
+  intro: [],
+  links: {},
+  host: null,
+  plan: 'free'
+};
+
+export async function loadConfig() {
+  let raw;
+  try {
+    raw = await fs.readFile(CONFIG_PATH, 'utf8');
+  } catch {
+    return normalize({});
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (err) {
+    throw new Error(`capsa.config.json is not valid JSON: ${err.message}`);
+  }
+  return normalize(parsed);
+}
+
+function normalize(input) {
+  const config = { ...DEFAULTS, ...input, links: { ...DEFAULTS.links, ...input.links } };
+
+  expect(typeof config.title === 'string', '"title" must be text.');
+  expect(typeof config.files === 'string' && config.files.length > 0, '"files" must be a folder path.');
+  expect(typeof config.base === 'string', '"base" must be a path like "/" or "/my-repo/".');
+  expect(Array.isArray(config.intro) && config.intro.every((line) => typeof line === 'string'),
+    '"intro" must be a list of text lines.');
+
+  expect(config.host === null || typeof config.host === 'string',
+    '"host" must be a host name like "cloudflare", or null to detect it.');
+  expect(config.plan === 'free' || config.plan === 'paid',
+    '"plan" must be "free" or "paid" (your plan on the host: it changes Cloudflare\'s file limit and Vercel\'s CLI limit).');
+
+  for (const [name, url] of Object.entries(config.links)) {
+    expect(url === null || typeof url === 'string', `"links.${name}" must be a URL or null.`);
+  }
+
+  config.base = normalizeBase(config.base);
+  return config;
+}
+
+// "", "/", "repo", "/repo", "/repo/" all become "/" or "/repo/".
+function normalizeBase(base) {
+  const trimmed = base.trim().replace(/^\/+|\/+$/g, '');
+  return trimmed ? `/${trimmed}/` : '/';
+}
+
+function expect(condition, message) {
+  if (!condition) throw new Error(`capsa.config.json: ${message}`);
+}

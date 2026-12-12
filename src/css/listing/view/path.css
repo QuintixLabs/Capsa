@@ -1,0 +1,150 @@
+/* ============================================================
+   css/listing/view/path.css
+   The "Index of /uploads/status/" title and its menu.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Path title
+   ------------------------------------------------------------ */
+
+.title {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+
+/* Always one line. Long paths are folded in path.js. */
+.path-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  word-break: normal;
+  white-space: nowrap;
+}
+
+.title-lead {
+  flex-shrink: 0;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  padding: 0.15rem 0; /* room for the hover boxes */
+  margin: -0.15rem 0;
+}
+
+/* Names are already cut to fit in JS; the CSS "…" is only a fallback for very narrow screens. */
+.crumb {
+  flex-shrink: 1;
+  min-width: 0; /* a one-letter folder like "a" is only as wide as its letter */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* As wide as the name, so the hover box never touches a slash. */
+  padding: 0.04em 0;
+  margin: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.crumb:hover,
+.crumb[aria-expanded="true"] {
+  background: var(--active);
+  color: var(--link-hover);
+}
+
+/* The first "/" is just a slash wide, so it sits tight against the next folder. */
+.crumb-root {
+  min-width: 0;
+  flex-shrink: 0;
+  margin-right: 0.08em; /* same hair of space as the other slashes */
+}
+
+/* The folder you're in: plain, white, and allowed more room than the others. */
+.crumb.is-current {
+  flex-shrink: 0.5;
+  color: var(--text-strong);
+  cursor: default;
+}
+
+.crumb.is-current:hover {
+  background: none;
+}
+
+.crumbs.is-measuring .crumb {
+  flex-shrink: 0;
+}
+
+.crumb-more {
+  flex-shrink: 0;
+  min-width: 0;
+  color: var(--text-muted);
+}
+
+/* A hair of space, so the hover boxes stay off the slash. */
+.crumb-sep {
+  position: relative; /* stays above a neighbour's hover box */
+  flex-shrink: 0;
+  margin: 0 0.08em;
+  color: var(--text-faint);
+  user-select: none;
+}
+
+/* ------------------------------------------------------------
+   Folder menu
+   ------------------------------------------------------------ */
+
+/* The hidden folders, under the "…" with a gap so it never covers the hovered part. */
+.crumbs-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.5rem);
+  min-width: 13rem;
+  max-width: min(22rem, 90vw);
+  max-height: min(20rem, 60vh); /* lots of hidden folders scroll inside */
+  overflow-y: auto;
+  padding: 0.3rem;
+  background: var(--panel); /* same as the panel, like the selection bar and toasts */
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: normal;
+  animation: fade-in 140ms ease-out;
+}
+
+.crumbs-menu.is-closing {
+  animation: fade-out 130ms ease-in forwards;
+}
+
+.crumbs-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.crumbs-menu-item span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crumbs-menu-item:hover {
+  background: var(--active);
+  color: var(--text-strong);
+}

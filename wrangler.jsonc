@@ -1,0 +1,9 @@
+// Cloudflare needs this one file to know what to upload. Other hosts need nothing.
+{
+  "name": "capsa",
+  "compatibility_date": "2025-11-08",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

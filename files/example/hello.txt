@@ -1,0 +1,4 @@
+Hi! This is an example file.
+
+Put your own files in the files/ folder, run `npm run build`,
+and they show up in the listing.

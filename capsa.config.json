@@ -1,0 +1,11 @@
+{
+  "title": "Capsa",
+  "files": "files",
+  "base": "/",
+  "intro": [],
+  "host": "cloudflare",
+  "links": {
+    "github": "https://github.com/QuintixLabs/Capsa",
+    "kofi": "https://ko-fi.com/fr0stiwnl"
+  }
+}

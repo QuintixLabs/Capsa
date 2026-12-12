@@ -1,0 +1,189 @@
+/* ============================================================
+   css/dev/dev.css
+   The dev toolbox. Only in npm run dev.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Toolbox
+   ------------------------------------------------------------ */
+
+/* A small menu that opens above the icon. */
+.dev-toolbox {
+  position: relative;
+}
+
+.dev-menu {
+  position: absolute;
+  z-index: 30;
+  right: 0;
+  bottom: calc(100% + 0.4rem);
+  min-width: 12.5rem;
+  padding: 0.3rem;
+  background: var(--panel); /* same as the panel, like the selection bar and toasts */
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  user-select: none;
+  animation: fade-in 140ms ease-out;
+}
+
+.dev-menu.is-closing {
+  animation: fade-out 130ms ease-in forwards;
+}
+
+.dev-menu-title {
+  padding: 0.35rem 0.55rem 0.4rem;
+  color: var(--text-faint);
+  font-size: 0.75rem;
+}
+
+.dev-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.5rem 0.55rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dev-menu-item:hover {
+  background: var(--active);
+}
+
+.dev-menu-item .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* This icon has no color of its own, so make it grey like the others. */
+.dev-menu-item .icon[src$="loading.svg"] {
+  filter: invert(0.7);
+}
+
+/* ------------------------------------------------------------
+   Limit messages
+   ------------------------------------------------------------ */
+
+.limit-tester {
+  width: min(44rem, calc(100% - 2rem));
+  max-height: calc(100vh - 3rem);
+  overflow: hidden;
+}
+
+.limit-tester[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.limit-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.75rem 1.15rem 0;
+}
+
+.limit-tab {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.limit-tab:hover {
+  color: var(--text-strong);
+}
+
+.limit-tab[aria-selected="true"] {
+  border-color: var(--border);
+  background: var(--active);
+  color: var(--text-strong);
+}
+
+.limit-note {
+  margin: 0;
+  padding: 0.7rem 1.15rem 0;
+  color: var(--text-faint);
+  font-size: 0.82rem;
+}
+
+.limit-cases {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.9rem 1.15rem 1.15rem;
+  overflow-y: auto;
+}
+
+.limit-case-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.limit-case-head h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.limit-result {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.limit-result img {
+  width: 14px;
+  height: 14px;
+}
+
+.limit-result.is-stop {
+  color: #e06c6c; /* same red as a full storage bar */
+}
+
+.limit-result.is-go {
+  color: var(--text-muted);
+}
+
+.limit-log {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.limit-line {
+  display: block;
+}
+
+.limit-line.is-error {
+  color: #e06c6c;
+}
+
+.limit-line.is-warning {
+  color: #e0b45a;
+}
+
+.limit-line.is-ok {
+  color: #7fc98f;
+}

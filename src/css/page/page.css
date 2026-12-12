@@ -1,0 +1,190 @@
+/* ============================================================
+   css/page/page.css
+   The panel, the footer and the 404 page.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Panel and loader
+   ------------------------------------------------------------ */
+
+.panel {
+  width: min(var(--width), 100%);
+  margin: 0 auto;
+  padding: 1rem 1.25rem 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* The spinner while the file list loads. */
+.loader {
+  color: var(--text-muted);
+  font-size: 1.75rem; /* the icon is 1em */
+  /* Waits a moment, so quick loads don't flash it. */
+  animation: backdrop-in 150ms ease-out 150ms backwards;
+}
+
+/* No empty card or footer while loading. */
+.panel:has(.loader) {
+  border-color: transparent;
+  background: none;
+}
+
+body:has(.loader) .site-footer {
+  visibility: hidden;
+}
+
+.loader svg {
+  position: fixed;
+  top: calc(50% - 0.5em);
+  left: calc(50% - 0.5em);
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 1rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   Notes
+   ------------------------------------------------------------ */
+
+.meta,
+.note {
+  margin: 0 0 1.1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.note {
+  color: var(--text-soft);
+}
+
+.note + .note {
+  margin-top: -0.6rem;
+}
+
+/* ------------------------------------------------------------
+   404 page
+   ------------------------------------------------------------ */
+
+.not-found {
+  padding: 1.5rem 0 0.5rem;
+  text-align: center;
+}
+
+.not-found-code {
+  margin: 0 0 0.25rem;
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+}
+
+.not-found .meta {
+  margin-bottom: 1.25rem;
+}
+
+.not-found .meta code {
+  word-break: break-all;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel-raised);
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.button:hover {
+  color: var(--text-strong);
+  border-color: var(--border-strong);
+  background: var(--hover);
+}
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+
+.site-footer {
+  width: min(var(--width), 100%);
+  margin: 0.9rem auto 0;
+  padding: 0 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+}
+
+.footer-credit {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.footer-credit a {
+  color: var(--text-muted);
+}
+
+.footer-credit a:hover {
+  color: var(--text-strong);
+}
+.footer-dot {
+  color: var(--border-strong);
+}
+
+#render-time {
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5em;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.footer-icon {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  opacity: 0.55;
+  transition: opacity 160ms ease;
+}
+
+button.footer-icon {
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* Hover: the (white) icon goes from faint to full. No box. */
+.footer-icon:hover,
+.footer-icon[aria-expanded="true"] {
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .site-footer {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+
+  .footer-credit {
+    justify-content: center;
+  }
+}

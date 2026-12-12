@@ -1,0 +1,161 @@
+/* ============================================================
+   css/listing/search/toolbar.css
+   The Filter and Select all buttons.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Toolbar
+   ------------------------------------------------------------ */
+
+/* On narrow screens the search box gets its own row. */
+.toolbar {
+  margin: 0 0 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toolbar .search {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.toolbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Buttons the same height as the search box. */
+.tool-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  line-height: 1;
+  height: 2.6rem;
+  min-width: 2.6rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--input);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+
+.tool-button:hover,
+.tool-button[aria-expanded="true"],
+.tool-button.is-on {
+  color: var(--text-strong);
+  border-color: var(--border-strong);
+}
+
+.select-all {
+  user-select: none;
+}
+
+@media (max-width: 480px) {
+  .tool-button span:not(.filter-badge) {
+    display: none; /* just the icon on small phones */
+  }
+
+  .tool-button {
+    padding: 0;
+  }
+}
+
+/* ------------------------------------------------------------
+   Filter box
+   ------------------------------------------------------------ */
+
+.filter {
+  position: relative;
+  user-select: none; /* clicking around in the box shouldn't highlight its text */
+}
+
+.filter-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--link);
+  color: var(--bg);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.filter-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  min-width: 12.5rem;
+  overflow: hidden;
+  background: var(--panel); /* same as the panel, like the selection bar and toasts */
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  animation: fade-in 140ms ease-out;
+}
+
+.filter-menu.is-closing {
+  animation: fade-out 130ms ease-in forwards;
+}
+
+.filter-options {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.3rem;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filter-option:hover {
+  background: var(--active);
+}
+
+.filter-label {
+  flex: 1;
+}
+
+.filter-count {
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Edge to edge, with the line across the whole box. */
+.filter-clear {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filter-clear:hover {
+  color: var(--text-strong);
+  background: var(--active);
+}

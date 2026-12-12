@@ -1,0 +1,187 @@
+/* ============================================================
+   css/listing/search/box.css
+   The search box and its suggestions.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Search box
+   ------------------------------------------------------------ */
+
+.search {
+  position: relative;
+}
+
+/* Magnifier on the left, inside the box. */
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-icon .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Same height and border as the Filter and Select all buttons next to it. */
+.search-input {
+  width: 100%;
+  height: 2.6rem;
+  padding: 0 2.6rem 0 2.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--input);
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.search-input:hover {
+  border-color: var(--border-strong);
+}
+
+.search-input:focus {
+  border-color: var(--text-faint);
+  background: var(--panel);
+}
+
+.search-input::placeholder {
+  color: var(--text-faint);
+}
+
+/* The little "/" hint on the right of the box. Hidden while typing. */
+.search::after {
+  content: "/";
+  position: absolute;
+  top: 50%;
+  right: 0.65rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--panel-raised);
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+/* The X replaces the "/" hint once there is text. */
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%);
+  transition: opacity 140ms ease, visibility 0s linear 140ms;
+}
+
+.search-clear img {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.search.has-text .search-clear {
+  opacity: 0.55;
+  visibility: visible;
+  transition: opacity 160ms ease;
+}
+
+.search.has-text .search-clear:hover {
+  opacity: 1;
+}
+
+.search.has-text::after {
+  opacity: 0;
+}
+
+/* "/" is the shortcut to get here, so it fades away once you're in the box. */
+.search:focus-within::after {
+  opacity: 0;
+}
+
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* ------------------------------------------------------------
+   Suggestions
+   ------------------------------------------------------------ */
+
+.suggestions {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: 0;
+  max-height: 20rem;
+  margin: 0;
+  padding: 0.3rem;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--panel); /* same as the panel, like the selection bar and toasts */
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.suggestions::-webkit-scrollbar-thumb {
+  border-color: var(--panel);
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.55rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.suggestion.is-active {
+  background: var(--active);
+}
+
+.suggestion-name {
+  flex-shrink: 0;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.suggestion-name mark {
+  background: var(--mark);
+  color: var(--text-strong);
+  border-radius: 3px;
+}
+
+.suggestion-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  direction: rtl; /* when it's too long, cut the start of the path, not the end */
+  color: var(--text-faint);
+  font-size: 0.8rem;
+}

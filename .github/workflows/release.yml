@@ -1,0 +1,136 @@
+# When the version in package.json changes, makes a DRAFT release with notes
+# built from the commits. Nothing is public until you click "Publish release",
+# which also creates the tag.
+# Actions > Release > Run workflow does the same by hand.
+
+name: Release
+
+on:
+  push:
+    branches: [main, master]
+    paths: [package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    # Only here, so people's own copies of Capsa don't get releases.
+    if: github.repository == 'QuintixLabs/Capsa'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # tags and history, for the notes
+
+      # package.json also changes for other reasons, like the description.
+      - name: Did the version change?
+        id: check
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          version_at() { git show "$1:package.json" 2>/dev/null | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version" 2>/dev/null; }
+          now="$(version_at HEAD)"
+          before="$(version_at "$BEFORE" || true)"
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ -z "$before" ]; then
+            echo "First push, so no release. Use Run workflow to make one."
+          elif [ "$GITHUB_EVENT_NAME" != "push" ] || [ "$now" != "$before" ]; then
+            echo "Releasing $now (was ${before:-not checked})"
+            echo "changed=true" >>"$GITHUB_OUTPUT"
+          else
+            echo "The version is still $now, so no release."
+          fi
+
+      # A broken version should never get a release.
+      - name: Does it build?
+        if: steps.check.outputs.changed == 'true'
+        run: node scripts/build.mjs
+
+      - name: Create the draft
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "The version in package.json should look like 1.2.3, not: $version" >&2
+            exit 1
+          fi
+          tag="v$version"
+
+          # Drafts have no tag yet, so look the release up by name in the list.
+          existing="$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
+            --jq ".[] | select(.tag_name == \"$tag\") | .draft" | head -n 1)"
+          if [ "$existing" = "true" ]; then
+            echo "$tag already has a draft. Delete it first to make new notes."
+            exit 0
+          elif [ -n "$existing" ]; then
+            echo "$tag is already published. Change the version in package.json to make a new release." >&2
+            exit 1
+          fi
+
+          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          previous="$(git tag --list 'v[0-9]*' --sort=-v:refname | sed -n 1p)"
+          # How to get it, placed after the list of changes.
+          get_it() {
+            cat <<EOF
+          ## 📥 Get it
+
+          **New here?** Download the source code below, or:
+
+          \`\`\`sh
+          git clone $repo.git
+          \`\`\`
+
+          **Already using Capsa?** Run this in your copy:
+
+          \`\`\`sh
+          git pull $repo.git $GITHUB_REF_NAME
+          \`\`\`
+
+          EOF
+          }
+
+          {
+            if [ -z "$previous" ]; then
+              printf 'First release of Capsa.\n\n'
+              get_it
+            else
+              # The commit that changes the version means nothing to users.
+              commits="$(git log --no-merges --invert-grep --grep='^chore: release ' --pretty='%s' "$previous..HEAD")"
+              # What comes after the type, like (search) or !, up to the colon.
+              rest='(\([^)]*\))?!?:'
+
+              # The heading already says the type, so it is left out of each line. A
+              # heading with nothing under it is left out. Fix: counts the same as fix:.
+              section() {
+                local lines
+                lines="$(grep -iE "^$2$rest" <<<"$commits" | sed -E "s/^$2$rest *//I; s/^./\U&/; s/^/- /" || true)"
+                if [ -n "$lines" ]; then printf '## %s\n%s\n\n' "$1" "$lines"; fi
+              }
+              section "🌀 New features" feat
+              section "🐛 Fixes" fix
+              section "📚 Docs" docs
+              section "♻️ Refactors" refactor
+              section "🧪 Tests" test
+              section "🔧 Chores" chore
+
+              # Anything else keeps its whole message, since there is no heading to say what it is.
+              other="$(grep -iEv "^(feat|fix|docs|refactor|test|chore)$rest" <<<"$commits" | sed '/^$/d; s/^/- /' || true)"
+              if [ -n "$other" ]; then printf '## 📝 Other\n%s\n\n' "$other"; fi
+
+              get_it
+
+              echo "## Contributors"
+              gh api --paginate "repos/$GITHUB_REPOSITORY/compare/$previous...$GITHUB_SHA" \
+                --jq '.commits[].author.login // empty' \
+                | { grep -v '\[bot\]$' || true; } | sort -u | sed 's/^/- @/'
+              echo
+              echo "Full Changelog: $repo/compare/$previous...$tag"
+            fi
+          } >notes.md
+
+          gh api -X POST "repos/$GITHUB_REPOSITORY/releases" \
+            -f tag_name="$tag" -f target_commitish="$GITHUB_SHA" -f name="$tag" \
+            -F draft=true -F body=@notes.md --jq '"Made the draft: \(.html_url)"'

@@ -1,0 +1,261 @@
+/* ============================================================
+   css/listing/view/table.css
+   The file list.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Table and headers
+   ------------------------------------------------------------ */
+
+.directory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+}
+
+.directory-table thead {
+  text-align: left;
+  background: var(--panel-raised);
+  color: #e7e7ec;
+}
+
+/* Lines the headers up with the text in the rows. */
+.directory-table th {
+  padding: 0.4rem 0.25rem;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Only as wide as the label, so the space next to it is not clickable. */
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.35rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+
+.sort-button:hover,
+.is-sorted .sort-button {
+  color: var(--text-strong);
+}
+
+.sort-button:focus-visible {
+  outline-offset: 0;
+}
+
+.sort-arrow {
+  color: var(--text-faint);
+  font-size: 0.8rem;
+}
+
+.directory-table th,
+.directory-table td {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Header cells get their padding from the sort button inside them. */
+.directory-table td {
+  padding: 0.65rem 0.6rem;
+}
+
+.directory-table tbody:last-of-type tr:last-child td {
+  border-bottom: none;
+}
+
+/* ------------------------------------------------------------
+   Rows
+   ------------------------------------------------------------ */
+
+.directory-table .row {
+  cursor: pointer;
+}
+
+/* While drag-picking, nothing on the page gets highlighted as text. */
+body.is-drag-picking {
+  user-select: none;
+  cursor: default;
+}
+
+/* One highlight for both mouse and keyboard. */
+.directory-table .row.is-active td {
+  background-color: var(--active);
+}
+
+/* Picked rows: a light blue tint, and a check mark instead of the file icon. */
+.directory-table .row.is-selected td {
+  background-color: var(--picked);
+}
+
+.directory-table .row.is-selected.is-active td {
+  background-color: var(--picked-active);
+}
+
+/* Row checkboxes are always there: quiet until you're on the row, then a bit stronger. */
+.row-check,
+.check-spacer {
+  width: 1rem;
+  flex-shrink: 0;
+}
+
+.check-spacer {
+  display: grid;
+  place-items: center;
+}
+
+.row-check:not(:checked) {
+  border-color: var(--border);
+}
+
+.row.is-active .row-check:not(:checked) {
+  border-color: var(--border-strong);
+}
+
+/* ------------------------------------------------------------
+   Columns
+   ------------------------------------------------------------ */
+
+.directory-table .col-size,
+.directory-table .col-date {
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+/* Same font as the names; numbers evenly spaced so the column lines up. */
+.directory-table td.col-size,
+.directory-table td.col-date {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.directory-table .col-size {
+  width: 6.5rem;
+}
+
+.directory-table .col-date {
+  width: 12.5rem;
+}
+
+.directory-table .col-actions {
+  width: 2.6rem;
+  padding: 0 0.5rem 0 0;
+  text-align: right;
+}
+
+/* ------------------------------------------------------------
+   Names and paths
+   ------------------------------------------------------------ */
+
+/* Long names end in "…". max-width: 0 stops them from stretching the table. */
+.directory-table td:first-child {
+  width: 100%;
+  max-width: 0;
+}
+
+.name-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.name-cell a {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Search results: the folder a file is in. Long paths are cut at the start. */
+.directory-table .name-cell a.name-path {
+  flex: 0 0 auto;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl; /* puts the "…" at the start */
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.name-path span {
+  direction: ltr;
+  unicode-bidi: isolate; /* the path itself still reads left to right */
+}
+
+.directory-table .name-cell a.name-path:hover {
+  background: var(--active);
+  color: var(--text);
+}
+
+/* A thin line between this folder's matches and the ones from other folders. */
+.other-results tr:first-child td {
+  border-top: 1px solid var(--border-strong);
+}
+
+/* ------------------------------------------------------------
+   Copy button
+   ------------------------------------------------------------ */
+
+/* Faint, and brighter on the highlighted row. */
+.copy-button {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  vertical-align: middle;
+  cursor: pointer;
+  opacity: 0.22;
+  transition: opacity 160ms ease;
+}
+
+.row.is-active .copy-button,
+.copy-button:focus-visible {
+  opacity: 0.55;
+}
+
+.copy-button:hover {
+  opacity: 1;
+}
+
+/* On touch screens there is no hover, so the button is a bit stronger. */
+@media (hover: none) {
+  .copy-button {
+    opacity: 0.45;
+  }
+}
+
+.icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+}
+
+.empty-row td {
+  padding: 1rem 0.4rem;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .directory-table .col-size,
+  .directory-table .col-date {
+    display: none;
+  }
+}

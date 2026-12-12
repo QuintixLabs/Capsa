@@ -1,0 +1,157 @@
+/* ============================================================
+   css/windows/preview.css
+   The quick look window.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Window and header
+   ------------------------------------------------------------ */
+
+.preview {
+  width: min(64rem, calc(100% - 2rem));
+  max-height: calc(100vh - 3rem);
+  overflow: hidden;
+}
+
+.preview[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-header {
+  flex-wrap: wrap;
+}
+
+.preview-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.preview-icon {
+  flex-shrink: 0;
+}
+
+.preview-names {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.preview-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-meta {
+  color: var(--text-faint);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.preview-counter {
+  margin-right: 0.35rem;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.preview-divider {
+  width: 1px;
+  height: 1.1rem;
+  margin: 0 0.35rem;
+  background: var(--border);
+}
+
+/* ------------------------------------------------------------
+   File content
+   ------------------------------------------------------------ */
+
+.preview-body {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  overflow: auto;
+  background: var(--bg);
+}
+
+.preview-media {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 9rem);
+  object-fit: contain;
+}
+
+.preview-frame {
+  width: 100%;
+  height: calc(100vh - 9rem);
+  border: 0;
+  background: #fff;
+}
+
+.preview-audio {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 3rem 1.5rem;
+}
+
+.preview-audio .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.preview-text {
+  justify-self: stretch;
+  align-self: stretch;
+  margin: 0;
+  padding: 1rem 1.15rem;
+  overflow: auto;
+  max-height: calc(100vh - 9rem);
+  color: var(--text-soft);
+  font-family: var(--font-code);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.preview-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.preview-empty p {
+  margin: 0;
+}
+
+.preview-empty .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+@media (max-width: 640px) {
+  .preview {
+    width: calc(100% - 1rem);
+  }
+
+  .preview-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

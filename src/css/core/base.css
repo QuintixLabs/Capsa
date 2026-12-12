@@ -1,0 +1,186 @@
+/* ============================================================
+   css/core/base.css
+   Text, links, checkboxes, icons and scrollbars.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Page basics
+   ------------------------------------------------------------ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2.5rem 1.25rem 2rem;
+  background-color: var(--bg);
+  color: inherit;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+code,
+kbd {
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+  background: var(--hover);
+  border: 1px solid var(--border);
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  color: #f5f5f5;
+}
+
+img {
+  display: block;
+}
+
+/* "hidden" always wins, even over elements that set their own display. */
+[hidden] {
+  display: none !important;
+}
+
+/* For screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------
+   Checkboxes
+   ------------------------------------------------------------ */
+
+/* Checkboxes: rows, select-all and the filter box all use this one. */
+.check {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 100ms ease, border-color 100ms ease;
+}
+
+.check:hover {
+  border-color: var(--text-faint);
+}
+
+.check:checked,
+.check:indeterminate {
+  border-color: var(--link);
+  background: var(--link);
+}
+
+.check:checked::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.28rem;
+  margin-top: -0.1rem;
+  border: solid var(--bg);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+
+.check:indeterminate::after {
+  content: "";
+  width: 0.5rem;
+  height: 2px;
+  background: var(--bg);
+}
+
+.check:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   Icons
+   ------------------------------------------------------------ */
+
+/* Icon buttons: white icons, faint until you hover. */
+.footer-icon img,
+.icon-button img,
+.copy-button img,
+.search-clear img {
+  filter: brightness(0) invert(1);
+}
+
+/* Icons are decoration: no selecting, dragging or "open image in new tab". */
+.icon,
+.footer-icon img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   Scrollbars
+   ------------------------------------------------------------ */
+
+/* Scrollbars. Chrome, Edge and Safari use the ::-webkit rules, Firefox uses scrollbar-color. */
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border: 3px solid var(--bg);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--scrollbar) var(--bg);
+    scrollbar-width: thin;
+  }
+}
+
+::selection {
+  background: rgba(199, 215, 255, 0.22);
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+}
