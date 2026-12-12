@@ -1,6 +1,6 @@
 {
   "title": "Capsa",
-  "files": "files",
+  "folder": "files",
   "base": "/",
   "intro": [],
   "host": null,

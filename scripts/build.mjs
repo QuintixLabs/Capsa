@@ -36,12 +36,12 @@ async function build() {
   const started = Date.now();
   const config = await loadConfig();
   const { version } = JSON.parse(await fs.readFile(path.join(ROOT, 'package.json'), 'utf8'));
-  const filesDir = path.resolve(ROOT, config.files);
+  const filesDir = path.resolve(ROOT, config.folder);
   const { host, live } = detectHost({ configHost: config.host });
   const dev = process.argv.includes('--dev');
 
   if (!(await isDirectory(filesDir))) {
-    throw new Error(`The files folder "${config.files}" does not exist. Create it and put your files inside.`);
+    throw new Error(`The files folder "${config.folder}" does not exist. Create it and put your files inside.`);
   }
 
   // 1. Scan files/ into one tree.

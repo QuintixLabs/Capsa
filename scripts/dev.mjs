@@ -57,7 +57,7 @@ await import('./serve.mjs');
 
 // Saving can fire several events, so wait 150 ms.
 const config = await loadConfig();
-const filesDir = path.resolve(ROOT, config.files);
+const filesDir = path.resolve(ROOT, config.folder);
 let timer = null;
 const onChange = (where) => (event, name) => {
   if (name && /(^|[\\/])(\.git|node_modules)([\\/]|$)|~$|\.swp$/.test(name)) return;

@@ -8,7 +8,7 @@ import { CONFIG_PATH } from './paths.mjs';
 
 const DEFAULTS = {
   title: 'Capsa',
-  files: 'files',
+  folder: 'files',
   base: '/',
   intro: [],
   links: {},
@@ -45,7 +45,7 @@ function normalize(input) {
   const config = { ...DEFAULTS, ...input, links: { ...DEFAULTS.links, ...input.links } };
 
   expect(typeof config.title === 'string', '"title" must be text.');
-  expect(typeof config.files === 'string' && config.files.length > 0, '"files" must be a folder path.');
+  expect(typeof config.folder === 'string' && config.folder.length > 0, '"folder" must be a folder path.');
   expect(typeof config.base === 'string', '"base" must be a path like "/" or "/my-repo/".');
   expect(Array.isArray(config.intro) && config.intro.every((line) => typeof line === 'string'),
     '"intro" must be a list of text lines.');

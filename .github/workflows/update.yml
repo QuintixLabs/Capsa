@@ -27,10 +27,10 @@ jobs:
         run: |
           # Someone could keep their files inside src/ or scripts/. Never replace those.
           node -e "
-            const { files = 'files' } = JSON.parse(require('fs').readFileSync('capsa.config.json', 'utf8'));
-            const top = require('path').posix.normalize(files.replaceAll('\\\\', '/')).split('/')[0];
+            const { folder = 'files' } = JSON.parse(require('fs').readFileSync('capsa.config.json', 'utf8'));
+            const top = require('path').posix.normalize(folder.replaceAll('\\\\', '/')).split('/')[0];
             if (['src', 'scripts', '.', '..'].includes(top)) {
-              console.error('Your files are in \"' + files + '\", which an update would replace. Move them to another folder first.');
+              console.error('Your files are in \"' + folder + '\", which an update would replace. Move them to another folder first.');
               process.exit(1);
             }
           "
