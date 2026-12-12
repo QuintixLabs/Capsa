@@ -5,7 +5,7 @@
 
 import { APP_DIR } from '../shared/paths.mjs';
 
-// The site owner's links in the footer. Empty ones don't show.
+// The links in the footer. Empty ones don't show.
 const LINK_ICONS = {
   github: { label: 'GitHub', icon: 'github.svg' },
   kofi: { label: 'Ko-fi', icon: 'kofi.svg' }

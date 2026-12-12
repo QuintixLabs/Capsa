@@ -124,7 +124,7 @@ Yes. Anyone with the link can open and download them, even if your copy on GitHu
 <summary><strong>Do I need to change any settings?</strong></summary>
 <p></p>
 
-Usually not, Capsa knows which host it's on. If you want another name in the browser tab, change [`title`](capsa.config.json#L2), and if you're on Cloudflare's paid plan and have more than 20,000 files, change [`plan`](capsa.config.json#L7) from `"free"` to `"paid"`. To show your own GitHub or Ko-fi in the footer, paste your links into [`links`](capsa.config.json#L8). It's all in [`capsa.config.json`](capsa.config.json).
+Usually not, Capsa knows which host it's on. If you want another name in the browser tab, change [`title`](capsa.config.json#L2), and if you're on Cloudflare's paid plan and have more than 20,000 files, change [`plan`](capsa.config.json#L7) from `"free"` to `"paid"`. To show your own GitHub or Ko-fi in the footer, change [`links`](capsa.config.json#L8). It's all in [`capsa.config.json`](capsa.config.json).
 
 </details>
 
