@@ -85,6 +85,15 @@ export function createKeyboard({ app, base, router, selection, onSearch, onShort
   // Keys
   // ------------------------------------------------------------
 
+  // A clicked button keeps the focus, and Space would press it again.
+  document.addEventListener('click', (event) => {
+    if (event.detail === 0) return; // pressed with the keyboard
+    setTimeout(() => {
+      const focused = document.activeElement;
+      if (focused?.matches('button, a, input[type="checkbox"]') && !focused.closest('dialog')) focused.blur();
+    });
+  }, true);
+
   document.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || document.querySelector('dialog[open]')) return;
     const target = event.target instanceof Element ? event.target : null;
