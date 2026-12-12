@@ -40,7 +40,7 @@ You don't need to keep a PC or server running, and you stay in control of your f
 
 Not sure which one to pick? See [Best place to host](#-best-place-to-host).
 
-**2.** Open your copy on GitHub and go into the `files` folder.
+**2.** Open your copy on GitHub and go into the `files/` folder.
 
 **3.** Click **Add file → Upload files**, drop your files there and click **Commit changes**.
 
@@ -62,14 +62,14 @@ git clone https://github.com/QuintixLabs/Capsa.git
 cd Capsa
 ```
 
-Put your files in the `files` folder, then:
+Put your files in the [`files/`](files/) folder, then:
 
 ```sh
 npm run dev                  # see it on your PC first
 npm run deploy:cloudflare    # put it online
 ```
 
-To add more files later, put them in `files` and run the last command again.
+To add more files later, put them in `files/` and run the last command again.
 
 ### 🌍 Any other host
 
@@ -97,15 +97,15 @@ Your files and your settings stay as they are.
 
 ## 🗑️ Uninstalling
 
-Delete the project on your host, then delete your copy of Capsa. Keep your `files` folder if you still need what's in it.
+Delete the project on your host, then delete your copy of Capsa. Keep your `files/` folder if you still need what's in it.
 
 ## ❓ FAQ
 
 <details>
-<summary><strong>Why not just use a GitHub repo?</strong></summary>
+<summary><strong>Why not just put my files in my website's repo?</strong></summary>
 <p></p>
 
-For a few images, a repo is fine. Capsa is for when your websites or other people load your files: videos and PDFs open instead of downloading, you can use your own domain, and visitors get a page with search and previews.
+If you have one small website, do that, it works fine. Capsa is for when you use the same files in more than one place, don't want them to use up your website's bandwidth, want to keep big videos out of your code, or want a page where you and other people can search, preview and download them.
 
 </details>
 
@@ -141,7 +141,7 @@ The build stops and tells you which file it is. Your site stays online with the 
 <summary><strong>GitHub doesn't let me upload a file over 25 MB</strong></summary>
 <p></p>
 
-That's a limit of their website. Use Git on your PC for files up to 100 MB, and remove the two `files` lines from `.gitignore` first.
+That's a limit of their website. Use Git on your PC for files up to 100 MB, and remove the two `files/` lines from `.gitignore` first.
 
 </details>
 
