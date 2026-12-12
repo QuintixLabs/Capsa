@@ -5,12 +5,25 @@
 
 
 <p align="center">
+<a href="#-what-is-it-for">💡 What is it for?</a> •
 <a href="#-installation">📦 Installation</a> •
 <a href="#-best-place-to-host">🏆 Best place to host</a> •
 <a href="#-updating">🔄 Updating</a> •
 <a href="#%EF%B8%8F-uninstalling">🗑️ Uninstalling</a> •
 <a href="#-faq">❓ FAQ</a>
 </p>
+
+## 💡 What is it for?
+
+Put your images, videos and downloads online for free, and use their links anywhere: your website, blog, app or README.
+
+For example, your blog is on Netlify, where every image uses up your monthly limit. Put the images on Capsa instead, copy their links and use them in your blog:
+
+```html
+<img src="https://your-capsa.workers.dev/blog/photo.jpg">
+```
+
+You don't need to keep a PC or server running, and you stay in control of your files.
 
 ## 📦 Installation
 
@@ -21,14 +34,11 @@
 | Host | Pick it if | Deploy |
 |---|---|---|
 | **Cloudflare** | You want the best free plan | <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/QuintixLabs/Capsa"><img src="./src/assets/buttons/cloudflare.svg" alt="Deploy to Cloudflare" height="32"></a> |
-| **Vercel** | You have files over 25 MB | <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FQuintixLabs%2FCapsa&amp;build-command=npm%20run%20build&amp;output-directory=dist&amp;project-name=capsa&amp;repository-name=capsa"><img src="./src/assets/buttons/vercel.svg" alt="Deploy with Vercel" height="32"></a> |
-| **GitHub Pages** | You don't want another account | <a href="https://github.com/new?template_owner=QuintixLabs&amp;template_name=Capsa&amp;name=capsa"><img src="./src/assets/buttons/github-pages.svg" alt="Deploy to GitHub Pages" height="32"></a> |
+| **Vercel** | You have files over 25 MB | <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FQuintixLabs%2FCapsa&amp;build-command=npm%20run%20build&amp;output-directory=dist&amp;project-name=capsa&amp;repository-name=Capsa"><img src="./src/assets/buttons/vercel.svg" alt="Deploy with Vercel" height="32"></a> |
+| **GitHub Pages** | You don't want another account<br><sub>Make your copy **Public**, then in **Settings → Pages** set **Source** to **GitHub Actions**</sub> | <a href="https://github.com/new?template_owner=QuintixLabs&amp;template_name=Capsa&amp;name=Capsa"><img src="./src/assets/buttons/github-pages.svg" alt="Deploy to GitHub Pages" height="32"></a> |
 | **Netlify** | You already use it, and your site is small | <a href="https://app.netlify.com/start/deploy?repository=https://github.com/QuintixLabs/Capsa"><img src="./src/assets/buttons/netlify.svg" alt="Deploy to Netlify" height="32"></a> |
 
 Not sure which one to pick? See [Best place to host](#-best-place-to-host).
-
-> [!NOTE]
-> **GitHub Pages** needs one more thing. Make your copy **Public**, then open **Settings → Pages** in it and set **Source** to **GitHub Actions**.
 
 **2.** Open your copy on GitHub and go into the `files` folder.
 
@@ -75,7 +85,6 @@ The numbers are for the free plans.
 | **Vercel** | ★★★★☆ | 100 GB a month | 100 MB | About 1 GB | Better if you have big files |
 | **GitHub Pages** | ★★★☆☆ | 100 GB a month | 100 MB | 1 GB | One extra step, and your copy has to be public |
 | **Netlify** | ★★☆☆☆ | About 15 GB a month | 10 MB advised | 54,000 files per folder | Your site is paused when you use it up |
-| **Your own server** | ★☆☆☆☆ | Up to you | Up to you | Up to you | You pay for it and take care of it |
 
 Hosts change their limits sometimes, so check theirs before you upload a lot.
 
