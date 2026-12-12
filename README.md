@@ -1,141 +1,142 @@
-<p align="center"><img src="src/assets/logos/background/favicon-512.png" width="96" height="96" alt="Capsa logo"></p>
+<h1 id="start-of-content" align="center">
+  <a id="start-of-content" target="_blank"><img src="./src/assets/banners/banner-2.png" alt="Capsa" width="900"></a>
+</h1>
+<p align="center"><strong>A clean and simple way to turn free cloud hosting into your own file storage.</strong></p>
 
-# Capsa
 
-A tiny, free file index you can host anywhere static: Cloudflare, Netlify, Vercel, GitHub Pages or your own server.
+<p align="center">
+<a href="#-installation">📦 Installation</a> •
+<a href="#-best-place-to-host">🏆 Best place to host</a> •
+<a href="#-updating">🔄 Updating</a> •
+<a href="#%EF%B8%8F-uninstalling">🗑️ Uninstalling</a> •
+<a href="#-faq">❓ FAQ</a>
+</p>
 
-Put files in a folder, run one command, and you get a clean "Index of /" page with search. No server, no database, and your own folders stay clean.
+## 📦 Installation
 
-> A *capsa* was the box Romans kept their scrolls in. This one keeps your files.
+### ☁️ The easy way, in your browser
 
-## How it works
+**1.** Pick a host, click its button and log in. You get your own copy of Capsa on your GitHub, and your site goes online.
 
-1. `npm run build` scans `files/` and writes **one** list of everything: `_capsa/manifest.json`.
-2. One page reads that list and shows whatever folder you open. The build puts a copy of it in each folder of `dist/` (never in your own folders), so every host can serve folders without extra setup.
-3. Your files are copied next to it, so their links stay simple: `files/photos/cat.png` is served at `/photos/cat.png`.
+| Host | Pick it if | Deploy |
+|---|---|---|
+| **Cloudflare** | You want the best free plan | <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/QuintixLabs/Capsa"><img src="./src/assets/buttons/cloudflare.svg" alt="Deploy to Cloudflare" height="32"></a> |
+| **Vercel** | You have files over 25 MB | <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FQuintixLabs%2FCapsa&amp;build-command=npm%20run%20build&amp;output-directory=dist&amp;project-name=capsa&amp;repository-name=capsa"><img src="./src/assets/buttons/vercel.svg" alt="Deploy with Vercel" height="32"></a> |
+| **GitHub Pages** | You don't want another account | <a href="https://github.com/new?template_owner=QuintixLabs&amp;template_name=Capsa&amp;name=capsa"><img src="./src/assets/buttons/github-pages.svg" alt="Deploy to GitHub Pages" height="32"></a> |
+| **Netlify** | You already use it, and your site is small | <a href="https://app.netlify.com/start/deploy?repository=https://github.com/QuintixLabs/Capsa"><img src="./src/assets/buttons/netlify.svg" alt="Deploy to Netlify" height="32"></a> |
 
-## Features
+Not sure which one to pick? See [Best place to host](#-best-place-to-host).
 
-- Pick files with the checkboxes, `Ctrl`/`Cmd`+click, `Ctrl`/`Cmd`+drag (or drag from a checkbox), `Shift`+click or long-press on phones, then download them (several become a .zip)
-- Zips are made by a small service worker while the browser downloads them, so they show up in the browser's own downloads with real progress, pause, resume and cancel, with no size limit. Works on any host. Without service workers (plain `http://` sites) it falls back to building the zip in memory, up to 2 GB
-- Filter a folder by type (images, videos, audio...)
-- Quick look with `Space`: images, videos, audio, PDFs and text, `←` `→` to step through. Clicking a file still opens it the normal way
-- Search everything, with suggestions from every folder as you type, and `Tab` to complete a path
-- Sort by name, size or date. Your choice is remembered in the browser
-- Copy a file's link with one click, or `C`
-- A storage bar that shows how much of your host's limit you're using, once the site is on that host. On your own computer there's no limit, so no bar, but the build tells you if your files won't fit the host in `capsa.config.json`
-- Keyboard first: `↑` `↓` to move, `Enter` to open, `Backspace` to go up, `Alt`+`←` back to where you were, `/` to search, `?` for all shortcuts
-- Links like `/?q=cat` open with a search typed in
-- Folders open without reloading the page
-- A real 404 page
-- Sizes and "Last modified" dates taken from git when your files are committed
-- Checks your host's limits (like Cloudflare's 25 MB per file) when building on that host
+> [!NOTE]
+> **GitHub Pages** needs one more thing. Make your copy **Public**, then open **Settings → Pages** in it and set **Source** to **GitHub Actions**.
 
-## Quick start
+**2.** Open your copy on GitHub and go into the `files` folder.
 
-You need [Node.js](https://nodejs.org) 18 or newer. There is nothing to install.
+**3.** Click **Add file → Upload files**, drop your files there and click **Commit changes**.
+
+That's it. Your site updates by itself every time you add files.
+
+##
+
+### 💻 From your PC
+
+> [!WARNING]
+> Capsa is made to put your files online for free, not to run on your own PC or server. You can still do that, but I don't recommend it.
+>
+> Visitors can only look at files and download them. If you want to upload, rename or delete files from your browser, use [File Browser](https://github.com/filebrowser/filebrowser) or something similar instead.
+
+This puts your site on Cloudflare without a copy on GitHub. You need [Node.js](https://nodejs.org), [Git](https://git-scm.com) and a free [Cloudflare](https://dash.cloudflare.com/sign-up) account.
 
 ```sh
 git clone https://github.com/QuintixLabs/Capsa.git
 cd Capsa
-# put your files in files/
-npm run dev
 ```
 
-Open http://localhost:4173. It keeps watching: save a change to Capsa's code, your files or `capsa.config.json` and it builds again, and open tabs reload by themselves. In dev mode a toolbox icon sits in the footer, with tests for the notifications, the storage bar, and the messages each host's build prints at its limits. Normal builds (what your host runs) don't include it.
-
-To build as if you were on a host (its limits are checked, and the storage bar shows where the host has one):
+Put your files in the `files` folder, then:
 
 ```sh
-npm run dev:cloudflare
-npm run dev:github-pages
-npm run dev:netlify
-npm run dev:vercel
+npm run dev                  # see it on your PC first
+npm run deploy:cloudflare    # put it online
 ```
 
-## Settings
+To add more files later, put them in `files` and run the last command again.
 
-Edit `capsa.config.json`:
+### 🌍 Any other host
 
-| Key | What it does | Default |
-|---|---|---|
-| `title` | Name in the browser tab | `"Capsa"` |
-| `files` | Folder with your files | `"files"` |
-| `base` | Set this if the site lives in a subfolder, like `"/my-repo/"` on GitHub Pages | `"/"` |
-| `intro` | Lines shown on the home page. Links and `<code>` are allowed | `[]` |
-| `links.github`, `links.kofi` | Footer icons. Set to `null` to hide one | Capsa's links |
-| `host` | Where you plan to deploy: `"cloudflare"`, `"github-pages"`, `"netlify"` or `"vercel"`. Building on your computer checks your files against its limits. When the build runs on a real host, that host is detected and used instead (and the page gets the storage bar). To see the bar locally: `npm run dev:cloudflare`. Limits: Cloudflare 25 MB per file and 20,000 files; GitHub Pages 100 MB per file and 1 GB total; Netlify 54,000 files per folder (plus a heads-up for files over 10 MB); Vercel none for Git deploys (a heads-up past 100 MB or 15,000 files, the limits for CLI uploads) | `"cloudflare"` |
-| `plan` | Your plan on the host, `"free"` or `"paid"`. On Cloudflare, paid allows 100,000 files instead of 20,000 (needs Wrangler 4.34 or newer); on Vercel it raises the CLI upload heads-up from 100 MB to 1 GB | `"free"` |
+Use `npm run build` as the build command and `dist` as the output folder.
 
-## Hosting
+## 🏆 Best place to host
 
-Every host does the same two things: run `npm run build`, then serve the `dist/` folder. Set those two in your host's settings and you're done.
+The numbers are for the free plans.
 
-| Host | Setup |
-|---|---|
-| **Cloudflare** | `npm run deploy:cloudflare`, or connect the repo in the dashboard: build command `npm run build`, deploy command `npx wrangler deploy`. Cloudflare reads `wrangler.jsonc`, the only host file in the repo. |
-| **Netlify** | Build command `npm run build`, publish directory `dist` |
-| **Vercel** | Framework "Other", build command `npm run build`, output directory `dist` |
-| **GitHub Pages** | Build in an Action and publish `dist/`. If the site is at `user.github.io/repo/`, set `"base": "/repo/"`. |
-| **Your own server** | Serve `dist/` with any static server (nginx, Caddy, Apache) |
+| Host | Rating | Downloads | Biggest file | Space | Good to know |
+|---|:---:|---|---|---|---|
+| **Cloudflare** | ★★★★★ | Unlimited | 25 MB | 20,000 files | The best choice for most people |
+| **Vercel** | ★★★★☆ | 100 GB a month | 100 MB | About 1 GB | Better if you have big files |
+| **GitHub Pages** | ★★★☆☆ | 100 GB a month | 100 MB | 1 GB | One extra step, and your copy has to be public |
+| **Netlify** | ★★☆☆☆ | About 15 GB a month | 10 MB advised | 54,000 files per folder | Your site is paused when you use it up |
+| **Your own server** | ★☆☆☆☆ | Up to you | Up to you | Up to you | You pay for it and take care of it |
 
-When the build runs on Cloudflare or GitHub, Capsa notices and checks that host's limits. A file that's too big stops the build with a clear message, instead of a failed deploy. To run the same check on your computer: `node scripts/build.mjs --host=cloudflare`.
+Hosts change their limits sometimes, so check theirs before you upload a lot.
 
-## Keeping your files private
+## 🔄 Updating
 
-`files/` is in `.gitignore`, so your own files never end up in this repo. To deploy from git with your own files:
+- **From your PC:** run `git pull`, then `npm run deploy:cloudflare`.
+- **With a button:** in your copy on GitHub, open **Actions → Update Capsa** and click **Run workflow**.
 
-1. Make a **private** copy of this repo.
-2. Remove the `/files/*` lines from its `.gitignore` and commit your files.
-3. Pull updates from here whenever you want: `git pull https://github.com/QuintixLabs/Capsa.git master`
+Your files and your settings stay as they are.
 
-## Project layout
+## 🗑️ Uninstalling
 
-```
-capsa.config.json       your settings
-files/                  your files (not committed)
-src/
-  index.html            the page template
-  css/                  same folders as js/, joined into one capsa.css when building
-  js/
-    main.js             starts everything
-    core/               the file list, opening folders, keyboard, picking, copying links
-    listing/
-      view/             the folder page: path, rows, storage bar, selection bar
-      search/           the search box and the Filter button
-      download/         makes zips while the browser downloads them
-    windows/            shortcuts, host limits, quick look
-    page/               toasts, 404, load time
-    dev/                the dev toolbox, only in `npm run dev`
-    shared/             small helpers the other files use
-  assets/
-    logos/
-      transparent/      the symbol on its own (SVG and PNG)
-      background/       the symbol on its dark square: favicons and app icons
-    fonts/              Geist
-    icons/
-      general/          file and folder icons in the list
-      ui/               buttons and toasts (copy, close, download...)
-      footer/           keyboard, GitHub and Ko-fi icons
-scripts/
-  build.mjs             builds dist/
-  dev.mjs               builds, serves, and rebuilds when you save
-  serve.mjs             local preview
-  build/                reads your files, fills in the page, joins the CSS, writes dist/
-  hosts/                each host's limits, and the checks
-  shared/               config, paths, log colors
-```
+Delete the project on your host, then delete your copy of Capsa. Keep your `files` folder if you still need what's in it.
 
-The [Geist](https://vercel.com/font) font is by Vercel and is under the SIL Open Font License (`src/assets/fonts/OFL.txt`).
+## ❓ FAQ
 
-## Contributing
+<details>
+<summary><strong>Can other people see my files?</strong></summary>
+<p></p>
 
-Bug reports, ideas and pull requests are welcome. Start with [Contributing](docs/CONTRIBUTING.md).
+Yes. Anyone with the link can open and download them, even if your copy on GitHub is private. Don't upload anything personal.
 
-## Support
+</details>
 
-If Capsa is useful to you, you can support it on [Ko-fi](https://ko-fi.com/fr0stiwnl).
+<details>
+<summary><strong>Do I need to change any settings?</strong></summary>
+<p></p>
 
-## License
+Usually not, Capsa knows which host it's on. Edit `capsa.config.json` only if:
 
-[GPL-3.0](LICENSE)
+- you want another name in the browser tab: `"title": "My files"`
+- you're on Cloudflare's paid plan with more than 20,000 files: add `"plan": "paid"`
+- you use your own server and Capsa is in a subfolder, like `example.com/files/`: `"base": "/files/"`
+
+</details>
+
+<details>
+<summary><strong>What if a file is too big?</strong></summary>
+<p></p>
+
+The build stops and tells you which file it is. Your site stays online with the files it had before.
+
+</details>
+
+<details>
+<summary><strong>GitHub doesn't let me upload a file over 25 MB</strong></summary>
+<p></p>
+
+That's a limit of their website. Use Git on your PC for files up to 100 MB, and remove the two `files` lines from `.gitignore` first.
+
+</details>
+
+## 📄 License
+[![GNU GPLv3 Image](https://www.gnu.org/graphics/gplv3-127x51.png)](http://www.gnu.org/licenses/gpl-3.0.en.html)
+
+Capsa is [Free Software](https://en.wikipedia.org/wiki/Free_software): You can use, study, share and modify it at your will. The app can be redistributed and/or modified under the terms of the
+[GNU General Public License version 3](https://www.gnu.org/licenses/gpl.html) published by the 
+[Free Software Foundation](https://www.fsf.org/).
+
+<div align="right">
+<table><td>
+<a href="#start-of-content">↥ Scroll to top</a>
+</td></table>
+</div>

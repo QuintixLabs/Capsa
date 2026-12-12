@@ -63,7 +63,8 @@ async function build() {
   // Capsa's own files count toward the limit too.
   const ownFiles = countFolders(tree) + 3 // 404.html, favicon.ico, .nojekyll
     + (await countFiles(path.join(SRC_DIR, 'js'))) - (dev ? 0 : await countFiles(path.join(SRC_DIR, 'js', 'dev')))
-    + (await countFiles(path.join(SRC_DIR, 'assets'))) - (await countFiles(path.join(SRC_DIR, 'assets', 'banners'))) + 2; // capsa.css, manifest.json
+    + (await countFiles(path.join(SRC_DIR, 'assets'))) - (await countFiles(path.join(SRC_DIR, 'assets', 'banners')))
+    - (await countFiles(path.join(SRC_DIR, 'assets', 'buttons'))) + 2; // capsa.css, manifest.json
   const limits = checkLimits(host, files, { extraFiles: ownFiles, plan: config.plan });
   const report = limitReport(host, limits, { live });
   if (limits.errors.length) {
@@ -81,7 +82,7 @@ async function build() {
   // Browsers only let it handle downloads from up here.
   await copyTree(path.join(SRC_DIR, 'js', 'listing', 'download', 'background.js'), path.join(app, 'sw.js'), out);
   await put(path.join(app, 'css', 'capsa.css'), await joinStyles({ dev }), out);
-  await copyTree(path.join(SRC_DIR, 'assets'), app, out, (name) => name !== 'banners'); // those are for the README
+  await copyTree(path.join(SRC_DIR, 'assets'), app, out, (name) => !['banners', 'buttons'].includes(name)); // those are for the README
   // Your own favicon.ico wins.
   if (!tree.children.some((child) => child.name === 'favicon.ico')) {
     await copyTree(path.join(SRC_DIR, 'assets', 'logos', 'background', 'favicon.ico'), path.join(DIST_DIR, 'favicon.ico'), out);

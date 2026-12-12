@@ -62,7 +62,42 @@ The finished site ends up in `dist/`, and `preview` shows it. This is what visit
 
 ## Where things are
 
-The README has the [project layout](/README.md#project-layout). `src/css/` has the same folders as `src/js/`.
+```
+capsa.config.json       your settings
+files/                  your files (not committed)
+src/
+  index.html            the page template
+  css/                  same folders as js/, joined into one capsa.css when building
+  js/
+    main.js             starts everything
+    core/               the file list, opening folders, keyboard, picking, copying links
+    listing/
+      view/             the folder page: path, rows, storage bar, selection bar
+      search/           the search box and the Filter button
+      download/         makes zips while the browser downloads them
+    windows/            shortcuts, host limits, quick look
+    page/               toasts, 404, load time
+    dev/                the dev toolbox, only in `npm run dev`
+    shared/             small helpers the other files use
+  assets/
+    logos/
+      transparent/      the symbol on its own (SVG and PNG)
+      background/       the symbol on its dark square: favicons and app icons
+    banners/            for the README
+    buttons/            the deploy buttons in the README
+    fonts/              Geist
+    icons/
+      general/          file and folder icons in the list
+      ui/               buttons and toasts (copy, close, download...)
+      footer/           keyboard, GitHub and Ko-fi icons
+scripts/
+  build.mjs             builds dist/
+  dev.mjs               builds, serves, and rebuilds when you save
+  serve.mjs             local preview
+  build/                reads your files, fills in the page, joins the CSS, writes dist/
+  hosts/                each host's limits, and the checks
+  shared/               config, paths, log colors
+```
 
 If you add a CSS file, also add it to the list in `scripts/build/styles.mjs`. The build reminds you if you forget.
 

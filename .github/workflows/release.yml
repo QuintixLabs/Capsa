@@ -83,7 +83,8 @@ jobs:
           git clone $repo.git
           \`\`\`
 
-          **Already using Capsa?** Run this in your copy:
+          **Already using Capsa?** In your copy on GitHub, open **Actions → Update Capsa** and
+          click **Run workflow**. Or, if you host it from your PC:
 
           \`\`\`sh
           git pull $repo.git $GITHUB_REF_NAME

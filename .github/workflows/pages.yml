@@ -1,0 +1,73 @@
+# Puts your copy of Capsa on GitHub Pages every time you add files.
+# Only does something once you turn it on: Settings > Pages > Source > GitHub Actions.
+# If you use another host, you can ignore this.
+
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# A newer upload replaces one that's still waiting.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    # For people's copies, not for Capsa itself.
+    if: github.repository != 'QuintixLabs/Capsa'
+    runs-on: ubuntu-latest
+    outputs:
+      on: ${{ steps.pages.outputs.on }}
+    steps:
+      - name: Is GitHub Pages turned on?
+        id: pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          source="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)"
+          if [ "$source" = "workflow" ]; then
+            echo "on=true" >>"$GITHUB_OUTPUT"
+          else
+            echo "GitHub Pages is off, so there is nothing to do. To use it, open Settings > Pages and set Source to GitHub Actions." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.on == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # for the "Last modified" dates
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - uses: actions/configure-pages@v5
+        id: site
+
+      # The site is usually at name.github.io/repo/, so Capsa has to know that folder.
+      - name: Build
+        env:
+          BASE: ${{ steps.site.outputs.base_path }}
+        run: node scripts/build.mjs --base="$BASE/"
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+      - uses: actions/deploy-pages@v4
+        id: deploy

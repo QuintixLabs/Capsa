@@ -3,7 +3,7 @@
   "files": "files",
   "base": "/",
   "intro": [],
-  "host": "cloudflare",
+  "host": null,
   "links": {
     "github": "https://github.com/QuintixLabs/Capsa",
     "kofi": "https://ko-fi.com/fr0stiwnl"

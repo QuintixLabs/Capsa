@@ -9,7 +9,7 @@ This page is for maintainers. If you're contributing, you don't need any of this
 | `dev` | Your own work in progress, messy is fine |
 | `master` | Finished work |
 
-People update their copy with `git pull`, so **whatever is on `master` is what they get**, even without a release. Only push things there that work.
+People update their copy with `git pull` or the **Update Capsa** workflow, so **whatever is on `master` is what they get**, even without a release. Only push things there that work.
 
 A release tells people what's new. It only starts when the version in `package.json` changes on `master`.
 
@@ -116,6 +116,10 @@ git push origin dev
 No draft is made. **Actions** shows what failed. Push the fix to `master`, then open **Actions**, then **Release**, and click **Run workflow** to try again with the same number.
 
 To make the notes again, delete the draft first, then run the workflow.
+
+## The Update Capsa workflow
+
+`.github/workflows/update.yml` runs in people's own copies, never here. It replaces `src/` and `scripts/` with the ones on `master`, and stops if anything else would change. It can't update itself or other workflows, because GitHub doesn't allow that, so anything people need should be in `src/` or `scripts/`.
 
 ## Checking the host limits
 

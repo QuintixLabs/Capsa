@@ -1,4 +1,4 @@
-// Cloudflare needs this one file to know what to upload. Other hosts need nothing.
+// Cloudflare needs this to know what to upload.
 {
   "name": "capsa",
   "compatibility_date": "2025-11-08",

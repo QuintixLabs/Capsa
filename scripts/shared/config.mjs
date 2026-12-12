@@ -16,7 +16,15 @@ const DEFAULTS = {
   plan: 'free'
 };
 
+// --base=/repo/ wins over the config. The GitHub Pages workflow uses it.
 export async function loadConfig() {
+  const config = await readConfig();
+  const base = process.argv.find((arg) => arg.startsWith('--base='));
+  if (base) config.base = normalizeBase(base.slice('--base='.length));
+  return config;
+}
+
+async function readConfig() {
   let raw;
   try {
     raw = await fs.readFile(CONFIG_PATH, 'utf8');
