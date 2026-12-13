@@ -72,31 +72,10 @@ jobs:
 
           repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           previous="$(git tag --list 'v[0-9]*' --sort=-v:refname | sed -n 1p)"
-          # How to get it, placed after the list of changes.
-          get_it() {
-            cat <<EOF
-          ## 📥 Get it
-
-          **New here?** Download the source code below, or:
-
-          \`\`\`sh
-          git clone $repo.git
-          \`\`\`
-
-          **Already using Capsa?** In your copy on GitHub, open **Actions → Update Capsa** and
-          click **Run workflow**. Or, if you host it from your PC:
-
-          \`\`\`sh
-          git pull $repo.git $GITHUB_REF_NAME
-          \`\`\`
-
-          EOF
-          }
 
           {
             if [ -z "$previous" ]; then
-              printf 'First release of Capsa.\n\n'
-              get_it
+              printf 'First release of Capsa.\n'
             else
               # The commit that changes the version means nothing to users.
               commits="$(git log --no-merges --invert-grep --grep='^chore: release ' --pretty='%s' "$previous..HEAD")"
@@ -120,8 +99,6 @@ jobs:
               # Anything else keeps its whole message, since there is no heading to say what it is.
               other="$(grep -iEv "^(feat|fix|docs|refactor|test|chore)$rest" <<<"$commits" | sed '/^$/d; s/^/- /' || true)"
               if [ -n "$other" ]; then printf '## 📝 Other\n%s\n\n' "$other"; fi
-
-              get_it
 
               echo "## Contributors"
               gh api --paginate "repos/$GITHUB_REPOSITORY/compare/$previous...$GITHUB_SHA" \

@@ -113,7 +113,7 @@ git push origin dev
    git push origin dev:master
    ```
 
-3. On GitHub, open **Releases**. After about a minute, a draft called `v1.1.0` shows up with the commits sorted under headings, how to get it, and the contributors. Only maintainers can see it.
+3. On GitHub, open **Releases**. After about a minute, a draft called `v1.1.0` shows up with the commits sorted under headings, and the contributors. Only maintainers can see it.
 4. Edit the notes. Remove anything that doesn't matter to users.
 5. Click **Publish release**. This creates the tag and makes it public.
 
