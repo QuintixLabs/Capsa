@@ -1,6 +1,6 @@
 {
   "name": "capsa",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A clean and simple way to turn free cloud hosting into your own file storage.",
   "type": "module",
   "private": true,
