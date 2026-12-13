@@ -5,6 +5,7 @@
   "intro": [],
   "host": null,
   "plan": "free",
+  "autoUpdate": true,
   "links": {
     "github": "https://github.com/QuintixLabs/Capsa",
     "kofi": "https://ko-fi.com/fr0stiwnl"

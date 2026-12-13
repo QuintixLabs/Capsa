@@ -1,6 +1,6 @@
 # Updates your own copy of Capsa to the newest version.
 # Actions > Update Capsa > Run workflow.
-# Your files and settings are never changed, only src/, scripts/ and the version.
+# Only Capsa's own code changes, never your files or settings.
 
 name: Update Capsa
 
@@ -23,33 +23,9 @@ jobs:
           node-version: 22
           package-manager-cache: false
 
+      # Keeps what people changed, and tries a build before it saves anything.
       - name: Get the newest Capsa
-        run: |
-          # Someone could keep their files inside src/ or scripts/. Never replace those.
-          node -e "
-            const { folder = 'files' } = JSON.parse(require('fs').readFileSync('capsa.config.json', 'utf8'));
-            const top = require('path').posix.normalize(folder.replaceAll('\\\\', '/')).split('/')[0];
-            if (['src', 'scripts', '.', '..'].includes(top)) {
-              console.error('Your files are in \"' + folder + '\", which an update would replace. Move them to another folder first.');
-              process.exit(1);
-            }
-          "
-
-          git fetch --depth 1 https://github.com/QuintixLabs/Capsa.git master
-          git show FETCH_HEAD:package.json >"$RUNNER_TEMP/new-package.json"
-
-          git rm -rq src scripts
-          git checkout FETCH_HEAD -- src scripts
-
-          # Only Capsa's own parts of package.json, the rest stays yours.
-          node -e "
-            const fs = require('fs');
-            const mine = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-            const { version, engines, scripts } = JSON.parse(fs.readFileSync(process.argv[1], 'utf8'));
-            Object.assign(mine, { version, engines, scripts: { ...mine.scripts, ...scripts } });
-            fs.writeFileSync('package.json', JSON.stringify(mine, null, 2) + '\n');
-          " "$RUNNER_TEMP/new-package.json"
-          git add package.json
+        run: node scripts/update.mjs
 
       - name: Is everything else untouched?
         run: |
@@ -60,18 +36,13 @@ jobs:
             exit 1
           fi
 
-      - name: Does your site still build?
-        run: node scripts/build.mjs
-
       - name: Save it
         run: |
+          git add -A src scripts package.json
+          if git diff --cached --quiet; then exit 0; fi
           version="$(node -p "JSON.parse(require('fs').readFileSync('package.json', 'utf8')).version")"
-          if git diff --cached --quiet; then
-            echo "You already have the newest Capsa (v$version)." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "chore: update Capsa to v$version"
           git push
-          echo "Updated to Capsa v$version. Your host is putting it online now." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Your host is putting it online now." | tee -a "$GITHUB_STEP_SUMMARY"

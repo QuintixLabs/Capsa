@@ -71,11 +71,7 @@ npm run deploy:cloudflare    # put it online
 
 To add more files later, put them in `files/` and run the last command again.
 
-### 🌍 Any other host
-
-Use `npm run build` as the build command and `dist` as the output folder.
-
-On your own PC or server, run `npm run build` and point your web server (like Caddy or nginx) to the `dist` folder.
+To host it on your PC instead of Cloudflare, run `npm run build` and point your web server (like Caddy or nginx) to the `dist/` folder.
 
 ## 🏆 Best place to host
 
@@ -93,10 +89,11 @@ Capsa's own files count too: a page for each folder, plus about 70 more. Hosts c
 
 ## 🔄 Updating
 
-- **From your PC:** run `git pull`, then `npm run deploy:cloudflare`.
-- **With a button:** in your copy on GitHub, open **Actions → Update Capsa** and click **Run workflow**.
+Capsa updates by itself every time your site is built, like when you add files. To turn that off, set [`autoUpdate`](capsa.config.json#L8) to `false`.
 
-Your files and your settings stay as they are.
+To update right now, or to save the new version in your copy, open **Actions → Update Capsa** in your copy on GitHub and click **Run workflow**. On your PC, run `npm run update`.
+
+Your files and settings stay as they are, and if you changed Capsa's code, your changes stay too.
 
 ## 🗑️ Uninstalling
 
@@ -108,7 +105,7 @@ Delete the project on your host, then delete your copy of Capsa. Keep your `file
 <summary><strong>Why not just put my files in my website's repo?</strong></summary>
 <p></p>
 
-If you have one small website, do that, it works fine. Capsa is for when you use the same files in more than one place, don't want them to use up your website's bandwidth, want to keep big videos out of your code, or want a page where you and other people can search, preview and download them.
+If you have one small website, do that, it works fine. Capsa is for when you use the same files in more than one place, don't want them to use up your website's bandwidth, want to keep big videos out of your code, or want a page where you and other people can search through them and download them.
 
 </details>
 
@@ -124,7 +121,7 @@ Yes. Anyone with the link can open and download them, even if your copy on GitHu
 <summary><strong>Do I need to change any settings?</strong></summary>
 <p></p>
 
-Usually not, Capsa knows which host it's on. If you want another name in the browser tab, change [`title`](capsa.config.json#L2), and if you're on Cloudflare's paid plan and have more than 20,000 files, change [`plan`](capsa.config.json#L7) from `"free"` to `"paid"`. To show your own GitHub or Ko-fi in the footer, change [`links`](capsa.config.json#L8). It's all in [`capsa.config.json`](capsa.config.json).
+Usually not, Capsa knows which host it's on. If you want another name in the browser tab, change [`title`](capsa.config.json#L2), and if you're on Cloudflare's paid plan and have more than 20,000 files, change [`plan`](capsa.config.json#L7) from `"free"` to `"paid"`. To show your own GitHub or Ko-fi in the footer, change [`links`](capsa.config.json#L9). It's all in [`capsa.config.json`](capsa.config.json).
 
 </details>
 

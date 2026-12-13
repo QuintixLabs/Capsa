@@ -5,11 +5,11 @@
 
 // Off when the output goes to a file. NO_COLOR=1 turns colors off, FORCE_COLOR=1 turns them on.
 const { env } = process;
-const enabled = env.NO_COLOR ? false
+export const colorsOn = env.NO_COLOR ? false
   : env.FORCE_COLOR ? env.FORCE_COLOR !== '0'
   : Boolean(process.stdout.isTTY || env.CI || env.WORKERS_CI || env.CF_PAGES || env.NETLIFY || env.VERCEL);
 
-const style = (open, close) => (text) => (enabled ? `\x1b[${open}m${text}\x1b[${close}m` : String(text));
+const style = (open, close) => (text) => (colorsOn ? `\x1b[${open}m${text}\x1b[${close}m` : String(text));
 
 export const bold = style(1, 22);
 export const red = style(31, 39);

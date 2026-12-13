@@ -13,7 +13,8 @@ const DEFAULTS = {
   intro: [],
   links: {},
   host: null,
-  plan: 'free'
+  plan: 'free',
+  autoUpdate: true
 };
 
 // --base=/repo/ wins over the config. The GitHub Pages workflow uses it.
@@ -54,6 +55,8 @@ function normalize(input) {
     '"host" must be a host name like "cloudflare", or null to detect it.');
   expect(config.plan === 'free' || config.plan === 'paid',
     '"plan" must be "free" or "paid" (your plan on the host: it changes Cloudflare\'s file limit and Vercel\'s CLI limit).');
+
+  expect(typeof config.autoUpdate === 'boolean', '"autoUpdate" must be true or false, without quotes.');
 
   for (const [name, url] of Object.entries(config.links)) {
     expect(!url || /^https?:\/\//.test(url), `"links.${name}" must be a full link like "https://example.com", or empty to hide it.`);

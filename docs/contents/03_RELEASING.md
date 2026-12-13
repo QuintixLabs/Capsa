@@ -9,9 +9,11 @@ This page is for maintainers. If you're contributing, you don't need any of this
 | `dev` | Your own work in progress, messy is fine |
 | `master` | Finished work |
 
-People update their copy with `git pull` or the **Update Capsa** workflow, so **whatever is on `master` is what they get**, even without a release. Only push things there that work.
+**Publishing a release updates everyone.** Sites with auto updates on get it the next time they're built, and nobody checks it before that. So try the draft's code yourself first, on a computer and on a phone.
 
-A release tells people what's new. It only starts when the version in `package.json` changes on `master`.
+`master` is what people get when they copy Capsa, so only push things there that work. Publish a release soon after, because updates compare people's code with the release they started from.
+
+A release only starts when the version in `package.json` changes on `master`.
 
 Never make a version tag by hand. Publishing a release creates it.
 
@@ -117,9 +119,21 @@ No draft is made. **Actions** shows what failed. Push the fix to `master`, then 
 
 To make the notes again, delete the draft first, then run the workflow.
 
-## The Update Capsa workflow
+## How updates work
 
-`.github/workflows/update.yml` runs in people's own copies, never here. It replaces `src/` and `scripts/` with the ones on `master`, and stops if anything else would change. It can't update itself or other workflows, because GitHub doesn't allow that, so anything people need should be in `src/` or `scripts/`.
+The code is in `scripts/update/`. It downloads two releases, the one someone has and the newest one, and adds what changed between them to their copy.
+
+- If they changed something too, both stay. If it's the same lines, the update stops and nothing changes.
+- Their site is built with the new version first. If that fails, they keep the old one.
+- Only `src/`, `scripts/` and the version in `package.json` change. Workflows can't update themselves, because GitHub doesn't allow that.
+- **Auto updates** (`autoUpdate` in the config) happen while a site is built and don't change the copy. A new first number, like `1.x` to `2.0`, isn't installed by itself.
+- **The Update Capsa workflow** and `npm run update` save the new version in the copy.
+
+## If a release is broken
+
+Fix it and publish a new one, like `1.1.1`. Sites get it the next time they're built.
+
+If that takes a while, delete the broken release and its tag on GitHub. Auto updated sites then go back to what they had the next time they're built.
 
 ## Checking the host limits
 

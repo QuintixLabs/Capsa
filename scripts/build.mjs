@@ -16,7 +16,8 @@ import { renderPage } from './build/template.mjs';
 import { joinStyles } from './build/styles.mjs';
 import { writeFolderPages, copyTree, put, prune } from './build/output.mjs';
 import { paint, bold, grey } from './shared/log.mjs';
-import { ROOT, SRC_DIR, DIST_DIR, APP_DIR, toPosix } from './shared/paths.mjs';
+import { buildWithNewest } from './update/auto.mjs';
+import { CODE_DIR, ROOT, SRC_DIR, DIST_DIR, APP_DIR, toPosix } from './shared/paths.mjs';
 
 // These names at the top of files/ would overwrite Capsa's own files.
 const RESERVED = new Set(['index.html', '404.html', APP_DIR]);
@@ -35,7 +36,13 @@ try {
 async function build() {
   const started = Date.now();
   const config = await loadConfig();
-  const { version } = JSON.parse(await fs.readFile(path.join(ROOT, 'package.json'), 'utf8'));
+  const args = process.argv.slice(2);
+  // npm run dev never updates, so nothing changes while someone works on Capsa.
+  if (config.autoUpdate && !args.includes('--dev') && !args.includes('--no-update')) {
+    if (await buildWithNewest(args)) return;
+  }
+
+  const { version } = JSON.parse(await fs.readFile(path.join(CODE_DIR, 'package.json'), 'utf8'));
   const filesDir = path.resolve(ROOT, config.folder);
   const { host, live } = detectHost({ configHost: config.host });
   const dev = process.argv.includes('--dev');

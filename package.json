@@ -14,6 +14,7 @@
     "dev:github-pages": "node scripts/dev.mjs --host=github-pages",
     "dev:netlify": "node scripts/dev.mjs --host=netlify",
     "dev:vercel": "node scripts/dev.mjs --host=vercel",
+    "update": "node scripts/update.mjs",
     "deploy:cloudflare": "node scripts/build.mjs --host=cloudflare && npx wrangler deploy"
   },
   "engines": {

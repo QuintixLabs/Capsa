@@ -68,7 +68,7 @@ const onChange = (where) => (event, name) => {
   }, 150);
 };
 
-const scripts = ['build', 'hosts', 'shared'].map((name) => path.join(ROOT, 'scripts', name));
+const scripts = ['build', 'hosts', 'shared', 'update'].map((name) => path.join(ROOT, 'scripts', name));
 for (const dir of [SRC_DIR, filesDir, ...scripts]) {
   try {
     watch(dir, { recursive: true }, onChange(path.relative(ROOT, dir)));

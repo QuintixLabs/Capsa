@@ -96,7 +96,7 @@ src/
       view/             the folder page: path, rows, storage bar, selection bar
       search/           the search box and the Filter button
       download/         makes zips while the browser downloads them
-    windows/            shortcuts, quick look
+    windows/            the keyboard shortcuts
     page/               toasts, 404, load time
     dev/                the dev toolbox, only in `npm run dev`
     shared/             small helpers the other files use
@@ -118,6 +118,7 @@ scripts/
   build/                reads your files, fills in the page, joins the CSS, writes dist/
   hosts/                each host's limits, and the checks
   shared/               config, paths, log colors
+  update/               auto updates and npm run update
 ```
 
 If you add a CSS file, also add it to the list in `scripts/build/styles.mjs`. The build reminds you if you forget.
