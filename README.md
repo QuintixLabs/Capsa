@@ -89,7 +89,7 @@ If your files are on GitHub, keep your repo under 5 GB, whichever host you use. 
 
 ## 🔄 Updating
 
-Capsa updates by itself every time your site is built, like when you add files. To turn that off, set [`autoUpdate`](capsa.config.json#L8) to `false`.
+Capsa updates by itself every time your site is built, like when you add, edit or delete files. To turn that off, set [`autoUpdate`](capsa.config.json#L8) to `false`.
 
 To update right now, or to save the new version in your copy, open **Actions → Update Capsa** in your copy on GitHub and click **Run workflow**. On your PC, run `npm run update`.
 
