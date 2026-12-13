@@ -80,8 +80,8 @@ The numbers are for the free plans. Traffic is everything your visitors load, li
 | **Cloudflare** | ★★★★★ | Unlimited | 25 MB | 20,000 files | The best choice for most people. Videos and music get 100,000 requests a day |
 | **Vercel** | ★★★★☆ | 100 GB | 100 MB | About 10 GB | Better if you have big files |
 | **GitHub Pages** | ★★★☆☆ | 100 GB | 100 MB | 1 GB | One extra step, and your copy has to be public |
-| **Netlify** | ★★☆☆☆ | About 15 GB | 10 MB advised | 54,000 files per folder | Your site is paused when you use it up |
-| **Your own PC** | ★★☆☆☆ | Depends on your internet | No limit | Your disk | You control everything, but it has to stay on |
+| **Netlify** | ★★☆☆☆ | About 15 GB | 10 MB advised | 54,000 files per folder | Lots of space, but every update uses some of your traffic. Your sites are paused when it runs out |
+| **Your own PC** | ★★☆☆☆ | Depends on your internet | No limit | Your disk | You control everything, but it has to stay online |
 
 Capsa's own files count too: a page for each folder, plus about 70 more. Hosts change their limits sometimes, so check theirs before you upload a lot.
 
