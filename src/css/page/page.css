@@ -38,6 +38,12 @@ body:has(.loader) .site-footer {
   position: fixed;
   top: calc(50% - 0.5em);
   left: calc(50% - 0.5em);
+  /* Not inside the SVG: browsers only start those once the whole page has loaded. */
+  animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 @media (max-width: 640px) {
