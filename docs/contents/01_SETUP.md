@@ -89,7 +89,6 @@ capsa.config.json       your settings
 files/                  your files (not committed)
 src/
   index.html            the page template
-  cloudflare/           sends videos in pieces, so they play on iPhones
   css/                  same folders as js/, joined into one capsa.css when building
   js/
     main.js             starts everything

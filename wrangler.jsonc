@@ -2,18 +2,8 @@
 {
   "name": "capsa",
   "compatibility_date": "2025-11-08",
-  // Sends videos and music in pieces, so they play on iPhones too.
-  "main": "./src/cloudflare/video-helper.js",
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "404-page",
-    // Only these go through the helper. Everything else stays free and unlimited.
-    "run_worker_first": [
-      "/*.mp4", "/*.webm", "/*.mov", "/*.mkv", "/*.m4v", "/*.avi", "/*.flv",
-      "/*.MP4", "/*.WEBM", "/*.MOV", "/*.MKV", "/*.M4V", "/*.AVI", "/*.FLV",
-      "/*.mp3", "/*.flac", "/*.wav", "/*.aac", "/*.m4a", "/*.ogg", "/*.opus",
-      "/*.MP3", "/*.FLAC", "/*.WAV", "/*.AAC", "/*.M4A", "/*.OGG", "/*.OPUS"
-    ]
+    "not_found_handling": "404-page"
   }
 }
