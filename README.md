@@ -97,7 +97,7 @@ Your files and settings stay as they are, and if you changed Capsa's code, your 
 
 ## 🗑️ Uninstalling
 
-Delete the project on your host, then delete your copy of Capsa. Keep your `files/` folder if you still need what's in it.
+Delete the project on your host, then delete your copy of Capsa. Keep your [`files/`](files/) folder if you still need what's in it.
 
 ## ❓ FAQ
 
