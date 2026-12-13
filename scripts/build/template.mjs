@@ -11,11 +11,11 @@ const LINK_ICONS = {
   kofi: { label: 'Ko-fi', icon: 'kofi.svg' }
 };
 
-export function renderPage(template, { config, version, loader }) {
+export function renderPage(template, { config, version, loader, preview }) {
   const values = {
     base: escapeHtml(config.base),
     app: escapeHtml(`${config.base}${APP_DIR}`),
-    title: escapeHtml(config.title),
+    preview,
     version: escapeHtml(version),
     footerLinks: renderFooterLinks(config),
     // Inside the page itself, so it shows right away and takes the text color.

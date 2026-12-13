@@ -13,6 +13,7 @@ import { checkLimits, limitReport, limitSamples } from './hosts/check.mjs';
 import { hostInfo } from './hosts/page-info.mjs';
 import { scanDirectory, isIgnored } from './build/scan.mjs';
 import { renderPage } from './build/template.mjs';
+import { previewTags } from './build/preview.mjs';
 import { joinStyles } from './build/styles.mjs';
 import { writeFolderPages, copyTree, put, prune } from './build/output.mjs';
 import { paint, bold, grey } from './shared/log.mjs';
@@ -114,10 +115,11 @@ async function build() {
 
   // 3. Put the page in every folder that has no index.html of its own.
   const loader = await fs.readFile(path.join(SRC_DIR, 'assets', 'icons', 'ui', 'loading.svg'), 'utf8');
-  const page = renderPage(await fs.readFile(path.join(SRC_DIR, 'index.html'), 'utf8'), { config, version, loader });
-  const pageCount = await writeFolderPages(DIST_DIR, tree, page, out);
+  const template = await fs.readFile(path.join(SRC_DIR, 'index.html'), 'utf8');
+  const pageFor = (folder, segments) => renderPage(template, { config, version, loader, preview: previewTags({ site: config.title, segments, folder }) });
+  const pageCount = await writeFolderPages(DIST_DIR, tree, pageFor, out);
   // Hosts show this page when something does not exist.
-  await put(path.join(DIST_DIR, '404.html'), page, out);
+  await put(path.join(DIST_DIR, '404.html'), pageFor(), out);
   // Stop GitHub Pages from hiding the _capsa folder.
   await put(path.join(DIST_DIR, '.nojekyll'), '', out);
   // Remove whatever an earlier build left that this one didn't make.

@@ -6,14 +6,15 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
-export async function writeFolderPages(dir, folder, page, out) {
+// pageFor makes the page for one folder.
+export async function writeFolderPages(dir, folder, pageFor, out, segments = []) {
   let count = 1;
   const hasOwnIndex = folder.children.some((child) => !child.children && child.name === 'index.html');
-  if (!hasOwnIndex) await put(path.join(dir, 'index.html'), page, out);
+  if (!hasOwnIndex) await put(path.join(dir, 'index.html'), pageFor(folder, segments), out);
   else await fs.mkdir(dir, { recursive: true });
 
   for (const child of folder.children) {
-    if (child.children) count += await writeFolderPages(path.join(dir, child.name), child, page, out);
+    if (child.children) count += await writeFolderPages(path.join(dir, child.name), child, pageFor, out, [...segments, child.name]);
   }
   return count;
 }
