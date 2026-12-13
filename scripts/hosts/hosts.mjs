@@ -8,9 +8,10 @@
 //   GitHub Pages  docs.github.com/pages
 //   Netlify       docs.netlify.com/site-deploys/overview
 //   Vercel        vercel.com/docs/limits
+//   GitHub        docs.github.com/repositories (repository limits)
 
 export const MB = 1024 * 1024;
-const GB = 1024 * MB;
+export const GB = 1024 * MB;
 
 // ------------------------------------------------------------
 // Hosts and their limits
@@ -87,7 +88,7 @@ function list(report, items, message, max = 5) {
   if (items.length > max) report.warn(`…and ${items.length - max} more like these`);
 }
 
-function formatMB(bytes) {
+export function formatMB(bytes) {
   const text = bytes >= GB ? `${(bytes / GB).toFixed(2)} GB` : `${(bytes / MB).toFixed(1)} MB`;
   return text.replace(/\.0+ /, ' '); // "100.0 MB" -> "100 MB"
 }

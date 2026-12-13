@@ -3,12 +3,13 @@
 // Checks if your files fit on the host.
 // ============================================================
 
-import { HOSTS, MB } from './hosts.mjs';
+import { HOSTS, MB, GB, formatMB } from './hosts.mjs';
 
 // Errors stop the build, warnings do not.
-export function checkLimits(host, files, { extraFiles = 0, plan = 'free' } = {}) {
+export function checkLimits(host, files, { extraFiles = 0, plan = 'free', env = process.env } = {}) {
   const result = { errors: [], warnings: [] };
   if (!host) return result;
+  const totalSize = files.reduce((sum, file) => sum + file.size, 0);
   // Files per folder. Capsa adds 1 to each, and 4 to the top one.
   const folders = new Map([['', 4]]);
   for (const file of files) {
@@ -27,8 +28,12 @@ export function checkLimits(host, files, { extraFiles = 0, plan = 'free' } = {})
     files,
     folders,
     totalFiles: files.length + extraFiles,
-    totalSize: files.reduce((sum, file) => sum + file.size, 0)
+    totalSize
   }, { error: (m) => result.errors.push(m), warn: (m) => result.warnings.push(m) });
+  // Only when the host builds it from GitHub, not on your PC. GitHub Pages warns at 1 GB already.
+  if (host.detect(env) && host !== HOSTS['github-pages'] && totalSize >= 8 * GB) {
+    result.warnings.push(`your files are ${formatMB(totalSize)}. GitHub recommends keeping your repo under 10 GB, and deleted files still count`);
+  }
   return result;
 }
 
