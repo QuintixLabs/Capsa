@@ -1,7 +1,7 @@
 {
   "name": "capsa",
-  "version": "0.1.0",
-  "description": "A tiny, free file index for static hosts.",
+  "version": "1.0.0",
+  "description": "A clean and simple way to turn free cloud hosting into your own file storage.",
   "type": "module",
   "private": true,
   "license": "GPL-3.0-only",
