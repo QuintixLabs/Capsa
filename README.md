@@ -69,8 +69,6 @@ npm run dev                  # see it on your PC first
 npm run deploy:cloudflare    # put it online
 ```
 
-To add more files later, put them in `files/` and run the last command again.
-
 To host it on your PC instead of Cloudflare, run `npm run build` and point your web server (like Caddy or nginx) to the `dist/` folder.
 
 ## 🏆 Best place to host
