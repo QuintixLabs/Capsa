@@ -85,7 +85,7 @@ The numbers are for the free plans. Traffic is everything your visitors load, li
 
 Capsa's own files count too: a page for each folder, plus about 70 more. Hosts change their limits sometimes, so check theirs before you upload a lot.
 
-If your files are on GitHub, keep your repo under 5 GB, whichever host you use. GitHub recommends that, and deleted files still count. If you often add and delete big files, use [From your PC](#-from-your-pc) instead, because those files never go to GitHub.
+If your files are on GitHub, keep your repo under 5 GB, whichever host you use. GitHub recommends that. Deleted files count too, but Capsa [cleans those up](#-faq) for you. If you need more space, use [From your PC](#-from-your-pc) instead, because those files never go to GitHub.
 
 ## 🔄 Updating
 
@@ -121,7 +121,7 @@ Yes. Anyone with the link can open and download them, even if your copy on GitHu
 <summary><strong>Do I need to change any settings?</strong></summary>
 <p></p>
 
-Usually not, Capsa knows which host it's on. If you want another name in the browser tab, change [`title`](capsa.config.json#L2), and if you're on Cloudflare's paid plan and have more than 20,000 files, change [`plan`](capsa.config.json#L7) from `"free"` to `"paid"`. To show your own GitHub or Ko-fi in the footer, change [`links`](capsa.config.json#L9). It's all in [`capsa.config.json`](capsa.config.json).
+Usually not, Capsa knows which host it's on. If you want another name in the browser tab, change [`title`](capsa.config.json#L2), and if you're on Cloudflare's paid plan and have more than 20,000 files, change [`plan`](capsa.config.json#L7) from `"free"` to `"paid"`. To show your own GitHub or Ko-fi in the footer, change [`links`](capsa.config.json#L10). It's all in [`capsa.config.json`](capsa.config.json).
 
 </details>
 
@@ -130,6 +130,18 @@ Usually not, Capsa knows which host it's on. If you want another name in the bro
 <p></p>
 
 The build stops and tells you which file it is. Your site stays online with the files it had before.
+
+</details>
+
+<details>
+<summary><strong>What happens to files I delete?</strong></summary>
+<p></p>
+
+They leave your site right away, but GitHub keeps them in your repo's history, where they still take up space. When your repo reaches 4 GB, Capsa removes the ones you deleted or replaced more than 7 days ago. After that you can't get them back. The files you still have never change.
+
+If you also have your repo on your PC, Git may refuse your next push after a cleanup. Run `git pull --rebase --autostash` there once.
+
+To turn it off, set [`autoCleanup`](capsa.config.json#L9) to `false`. To clean up right now, open **Actions → Clean up deleted files** in your copy, click **Run workflow** and enter `0`.
 
 </details>
 

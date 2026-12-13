@@ -116,6 +116,7 @@ scripts/
   build.mjs             builds dist/
   dev.mjs               builds, serves, and rebuilds when you save
   serve.mjs             local preview
+  cleanup.mjs           removes old deleted files from a copy's history on GitHub
   build/                reads your files, fills in the page, joins the CSS, writes dist/
   hosts/                each host's limits, and the checks
   shared/               config, paths, log colors

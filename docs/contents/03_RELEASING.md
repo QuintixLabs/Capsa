@@ -129,6 +129,17 @@ The code is in `scripts/update/`. It downloads two releases, the one someone has
 - **Auto updates** (`autoUpdate` in the config) happen while a site is built and don't change the copy. A new first number, like `1.x` to `2.0`, isn't installed by itself.
 - **The Update Capsa workflow** and `npm run update` save the new version in the copy.
 
+## How the cleanup works
+
+The code is in `scripts/cleanup.mjs`, and `.github/workflows/cleanup.yml` runs it in people's copies after every push. It does nothing until the repo is 4 GB.
+
+- It rewrites the history without the files that were deleted or replaced over 7 days ago. Only their files folder is touched.
+- Before it saves anything, it checks that the current files, the last 7 days and the "Last modified" dates are still the same. If not, it stops.
+- Commits that were signed, like the ones made on GitHub's website, lose their "Verified" badge when they are rewritten.
+- GitHub can take an hour or more to show the new size.
+
+Test changes to it on a private repo you can throw away, never on a real one.
+
 ## If a release is broken
 
 Fix it and publish a new one, like `1.1.1`. Sites get it the next time they're built.

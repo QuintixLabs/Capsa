@@ -1,0 +1,59 @@
+# Deleted files still take up space on GitHub. When your repo gets close to 5 GB,
+# this removes the ones you deleted or replaced over 7 days ago.
+# Your current files never change. To turn it off, set "autoCleanup" to false in capsa.config.json.
+
+name: Clean up deleted files
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      min_mb:
+        description: Only if the repo is at least this many MB (0 = clean up now)
+        default: "4096"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cleanup
+
+jobs:
+  cleanup:
+    # For people's copies, not for Capsa itself.
+    if: github.repository != 'QuintixLabs/Capsa' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Is there something to do?
+        id: check
+        env:
+          MIN_MB: ${{ inputs.min_mb || '4096' }}
+        run: |
+          on="$(gh api "repos/$GITHUB_REPOSITORY/contents/capsa.config.json" -H "Accept: application/vnd.github.raw" | jq '.autoCleanup != false')"
+          mb="$(( $(gh api "repos/$GITHUB_REPOSITORY" --jq .size) / 1024 ))"
+          if [ "$on" != "true" ]; then
+            echo "Cleaning up is turned off in capsa.config.json." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$mb" -lt "$MIN_MB" ]; then
+            echo "Your repo is $mb MB. Cleaning up starts at $MIN_MB MB, so there is nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "go=true" >>"$GITHUB_OUTPUT"
+          fi
+
+      # The whole history, but your files aren't unpacked, so it fits on GitHub's computer.
+      - name: Get your repo
+        if: steps.check.outputs.go == 'true'
+        run: |
+          gh auth setup-git
+          git clone -q --single-branch --sparse "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git sparse-checkout set scripts
+
+      - name: Clean up
+        if: steps.check.outputs.go == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/cleanup.mjs

@@ -32,7 +32,7 @@ export function checkLimits(host, files, { extraFiles = 0, plan = 'free', env = 
   }, { error: (m) => result.errors.push(m), warn: (m) => result.warnings.push(m) });
   // Only when the host builds it from GitHub, not on your PC. GitHub Pages warns at 1 GB already.
   if (host.detect(env) && host !== HOSTS['github-pages'] && totalSize >= 4 * GB) {
-    result.warnings.push(`your files are ${formatMB(totalSize)}. GitHub recommends keeping your repo under 5 GB, and deleted files still count`);
+    result.warnings.push(`your files are ${formatMB(totalSize)}. GitHub recommends keeping your repo under 5 GB`);
   }
   return result;
 }
