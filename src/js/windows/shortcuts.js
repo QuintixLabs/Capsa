@@ -32,13 +32,13 @@ const GROUPS = [
   ]]
 ];
 
-export function createShortcuts(base) {
+export function createShortcuts() {
   const modal = createModal({ className: 'shortcuts', labelledBy: 'shortcuts-title' });
 
   modal.dialog.append(
     el('header', { class: 'modal-header' },
       el('h2', { id: 'shortcuts-title', class: 'modal-title' }, 'Keyboard shortcuts'),
-      el('button', { type: 'button', class: 'icon-button', 'aria-label': 'Close', onclick: modal.close }, uiIcon(base, 'close'))),
+      el('button', { type: 'button', class: 'icon-button', 'aria-label': 'Close', onclick: modal.close }, uiIcon('close'))),
     el('div', { class: 'shortcut-groups' },
       GROUPS.map(([title, shortcuts]) => el('section', { class: 'shortcut-group' },
         el('h3', { class: 'shortcut-group-title' }, title),

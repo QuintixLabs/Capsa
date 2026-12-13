@@ -58,7 +58,7 @@ export function renderListing(root, options) {
       applyFilter();
     }
   });
-  const typeFilter = createTypeFilter({ base, counts: countKinds(folder), onChange: applyFilter });
+  const typeFilter = createTypeFilter({ counts: countKinds(folder), onChange: applyFilter });
   const intro = isRoot ? site.intro.map((line) => trustedHtml('p', { class: 'note' }, line)) : [];
 
   function applySort() {
@@ -121,7 +121,7 @@ export function renderListing(root, options) {
     table,
     el('div', { class: 'listing-summary' },
       el('p', { class: 'listing-stats' }, stats),
-      renderStorage(host, { ...totals, ...folderCounts(folder, segments) }, base))
+      renderStorage(host, { ...totals, ...folderCounts(folder, segments) }))
   );
   crumbs.fit(); // needs to be on the page to measure what fits
   applySort();

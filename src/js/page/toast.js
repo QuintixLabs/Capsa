@@ -4,6 +4,7 @@
 // ============================================================
 
 import { el } from '../shared/dom.js';
+import { uiIcon } from '../shared/icons.js';
 
 // toast('Copied link to', { name: 'x.mp4', type: 'success' })
 const MAX_TOASTS = 3;
@@ -13,11 +14,7 @@ const region = el('div', { class: 'toasts', role: 'status', 'aria-live': 'polite
 document.body.append(region);
 
 const live = []; // newest last
-let iconBase = '/';
 
-export function setToastBase(base) {
-  iconBase = base;
-}
 
 export function toast(message, { type = 'info', duration = 2600, icon = null, name = null } = {}) {
   const key = name == null ? message : `${message} ${name}`;
@@ -27,14 +24,15 @@ export function toast(message, { type = 'info', duration = 2600, icon = null, na
     return same;
   }
 
-  const src = icon || `${iconBase}_capsa/icons/ui/${ICONS[type] || ICONS.info}.svg`;
+  const picture = icon?.cloneNode(true) ?? uiIcon(ICONS[type] || ICONS.info);
+  picture.setAttribute('class', 'toast-icon');
   const text = name == null
     ? el('span', { class: 'toast-text' }, message)
     : el('span', { class: 'toast-text has-name' },
         el('span', { class: 'toast-lead' }, message),
         el('span', { class: 'toast-name' }, name));
   const node = el('div', { class: `toast toast-${type}` },
-    el('img', { class: 'toast-icon', src, width: 16, height: 16, alt: '', draggable: 'false' }),
+    picture,
     text);
   region.append(node);
 

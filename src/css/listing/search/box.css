@@ -100,7 +100,7 @@
   transition: opacity 140ms ease, visibility 0s linear 140ms;
 }
 
-.search-clear img {
+.search-clear svg {
   width: 0.85rem;
   height: 0.85rem;
 }

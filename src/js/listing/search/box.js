@@ -37,9 +37,9 @@ export function createSearchBox({ index, here, base, router, onFilter }) {
       update();
       input.focus();
     }
-  }, uiIcon(base, 'close'));
+  }, uiIcon('close'));
   const root = el('div', { class: 'search' },
-    el('span', { class: 'search-icon' }, uiIcon(base, 'search')), input, clearButton, list);
+    el('span', { class: 'search-icon' }, uiIcon('search')), input, clearButton, list);
 
   input.addEventListener('input', update);
   input.addEventListener('focus', update);
@@ -72,7 +72,7 @@ export function createSearchBox({ index, here, base, router, onFilter }) {
       onmousemove: () => active !== i && setActive(i),
       onclick: (event) => choose(i, { newTab: event.ctrlKey || event.metaKey })
     },
-      icon(base, isFolder ? 'folder' : result.node),
+      icon(isFolder ? 'folder' : result.node),
       el('span', { class: 'suggestion-name' }, highlight(result), isFolder ? '/' : ''),
       el('span', { class: 'suggestion-path' }, parent.length ? `/${parent.join('/')}/` : '/'));
   }

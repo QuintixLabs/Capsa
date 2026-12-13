@@ -15,11 +15,10 @@ import { renderNotFound, renderError } from './page/error-pages.js';
 import { createShortcuts } from './windows/shortcuts.js';
 import { createSelectionBar } from './listing/view/selection-bar.js';
 import { showRenderTime } from './page/load-time.js';
-import { toast, setToastBase } from './page/toast.js';
+import { toast } from './page/toast.js';
 
 const base = document.querySelector('meta[name="capsa-base"]')?.content || '/';
 const app = document.getElementById('app');
-setToastBase(base);
 
 let openedAt = 0; // when the last folder opened
 
@@ -47,11 +46,11 @@ async function start() {
   const index = buildSearchIndex(tree);
   const totals = { totalSize: tree.size, totalFiles: index.filter((entry) => !entry.node.children).length };
   const router = createRouter(base, render);
-  const shortcuts = createShortcuts(base);
-  const bar = createSelectionBar({ base, onDownload: downloadPicked, onClear: () => selection.clear() });
+  const shortcuts = createShortcuts();
+  const bar = createSelectionBar({ onDownload: downloadPicked, onClear: () => selection.clear() });
   if (manifest.dev) {
     // Loaded only here: normal builds don't have the dev/ folder.
-    import('./dev/toolbox.js').then(({ addDevToolbox }) => addDevToolbox(base, manifest));
+    import('./dev/toolbox.js').then(({ addDevToolbox }) => addDevToolbox(manifest));
     // npm run dev: reload the tab after each new build.
     new EventSource(`${base}__capsa/reload`).onmessage = () => location.reload();
   }

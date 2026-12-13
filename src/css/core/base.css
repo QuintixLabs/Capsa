@@ -123,19 +123,19 @@ img {
    ------------------------------------------------------------ */
 
 /* Icon buttons: white icons, faint until you hover. */
-.footer-icon img,
-.icon-button img,
-.copy-button img,
-.search-clear img {
+.footer-icon svg,
+.icon-button svg,
+.copy-button svg,
+.search-clear svg {
   filter: brightness(0) invert(1);
 }
 
-/* Icons are decoration: no selecting, dragging or "open image in new tab". */
+/* Icons are decoration, clicks go to what's behind them. */
 .icon,
-.footer-icon img {
+.footer-icon svg {
+  display: block;
   user-select: none;
   -webkit-user-select: none;
-  -webkit-user-drag: none;
   pointer-events: none;
 }
 

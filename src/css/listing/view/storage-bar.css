@@ -118,13 +118,10 @@
   transition: opacity 160ms ease;
 }
 
-.storage-help img {
+.storage-help svg {
   width: 14px;
   height: 14px;
   filter: brightness(0) invert(1);
-  user-select: none;
-  -webkit-user-drag: none;
-  pointer-events: none;
 }
 
 .storage-help:hover,

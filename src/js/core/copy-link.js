@@ -10,7 +10,7 @@ export function copyLink(row) {
   if (!link) return;
   const isFolder = link.hasAttribute('data-nav');
   const name = row.dataset.name != null ? `${row.dataset.name}${isFolder ? '/' : ''}` : 'the parent folder';
-  copyUrl(link.getAttribute('href'), name, row.querySelector('.name-cell img.icon')?.getAttribute('src'));
+  copyUrl(link.getAttribute('href'), name, row.querySelector('.name-cell .icon'));
 }
 
 async function copyUrl(href, name, icon = null) {

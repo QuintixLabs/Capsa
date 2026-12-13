@@ -34,6 +34,7 @@
 }
 
 .toast-icon {
+  display: block;
   flex-shrink: 0;
   width: 1rem;
   height: 1rem;

@@ -21,11 +21,11 @@ let filledOnce = false;
 // ------------------------------------------------------------
 
 // counts: { totalSize, totalFiles, folderFiles, ownFolderFiles }
-export function renderStorage(host, counts, base = '/') {
+export function renderStorage(host, counts) {
   if (!host) return null;
   const reading = measure(host, counts);
   const help = el('a', { class: 'storage-help', href: LIMITS_URL, target: '_blank', rel: 'noreferrer', 'aria-label': `Limits on ${host.name}`, title: `Limits on ${host.name}` },
-    uiIcon(base, 'help'));
+    uiIcon('help'));
 
   // No total to fill toward (Vercel): just the per-file limit, no bar.
   if (!reading) {

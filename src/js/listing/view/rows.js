@@ -32,7 +32,7 @@ export function updateHeader(th, key, sort) {
 
 export function renderParentRow(segments, base) {
   return el('tr', { class: 'row', 'data-parent': true },
-    nameCell(base, 'parent', false,
+    nameCell('parent', false,
       el('a', { class: 'name', href: hrefFor(base, segments.slice(0, -1), true), 'data-nav': true }, '../')),
     el('td', { class: 'col-size' }, '-'),
     el('td', { class: 'col-date' }, ''),
@@ -46,7 +46,7 @@ export function renderRow(node, parentSegments, base, { showPath = false } = {})
   const href = hrefFor(base, [...parentSegments, node.name], isFolder);
 
   const row = el('tr', { class: 'row', 'aria-selected': 'false' },
-    nameCell(base, node, true,
+    nameCell(node, true,
       el('a', { class: 'name', href, 'data-nav': isFolder }, isFolder ? `${node.name}/` : node.name),
       showPath ? folderLink(base, parentSegments) : null),
     el('td', { class: 'col-size' }, isEmpty ? '-' : formatBytes(node.size)),
@@ -58,7 +58,7 @@ export function renderRow(node, parentSegments, base, { showPath = false } = {})
         title: 'Copy link (c)',
         'aria-label': `Copy link to ${node.name}`,
         onclick: () => copyLink(row)
-      }, uiIcon(base, 'copy'))));
+      }, uiIcon('copy'))));
   row.dataset.name = node.name;
   row.dataset.search = node.name.toLowerCase();
   row.capsaItem = { node, parentSegments };
@@ -77,12 +77,12 @@ export function message(text, { hidden = false } = {}) {
 }
 
 // Checkbox, icon and name. "../" has its arrow in the checkbox spot.
-function nameCell(base, iconName, pickable, ...children) {
+function nameCell(iconName, pickable, ...children) {
   return el('td', {},
     el('div', { class: 'name-cell' },
       pickable
-        ? [el('input', { type: 'checkbox', class: 'check row-check', tabindex: -1, 'aria-label': 'Pick' }), icon(base, iconName)]
-        : el('span', { class: 'check-spacer' }, icon(base, iconName)),
+        ? [el('input', { type: 'checkbox', class: 'check row-check', tabindex: -1, 'aria-label': 'Pick' }), icon(iconName)]
+        : el('span', { class: 'check-spacer' }, icon(iconName)),
       children));
 }
 

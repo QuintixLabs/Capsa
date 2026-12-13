@@ -70,10 +70,6 @@
   height: 1rem;
 }
 
-/* This icon has no color of its own, so make it grey like the others. */
-.dev-menu-item .icon[src$="loading.svg"] {
-  filter: invert(0.7);
-}
 
 /* ------------------------------------------------------------
    Limit messages
@@ -154,7 +150,7 @@
   white-space: nowrap;
 }
 
-.limit-result img {
+.limit-result svg {
   width: 14px;
   height: 14px;
 }

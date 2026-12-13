@@ -3,7 +3,8 @@
 // Picks the right icon for each file.
 // ============================================================
 
-import { el } from './dom.js';
+// The build makes this file from src/assets/icons/.
+import ICONS from './icon-list.js';
 
 // Only picks the icon. Every file type can be uploaded.
 const KINDS = {
@@ -24,21 +25,28 @@ export function iconFor(node) {
   return KIND_BY_EXTENSION.get(ext) || 'file';
 }
 
-export function iconUrl(base, name) {
-  return `${base}_capsa/icons/general/${name}.svg`;
-}
-
 // Pass an icon name, or a file or folder.
-export function icon(base, nameOrNode) {
-  const name = typeof nameOrNode === 'string' ? nameOrNode : iconFor(nameOrNode);
-  return image(iconUrl(base, name), 15);
+export function icon(nameOrNode) {
+  return drawIcon(`general/${typeof nameOrNode === 'string' ? nameOrNode : iconFor(nameOrNode)}`, 15);
 }
 
 // Icons for buttons, from icons/ui/.
-export function uiIcon(base, name) {
-  return image(`${base}_capsa/icons/ui/${name}.svg`, 14);
+export function uiIcon(name) {
+  return drawIcon(`ui/${name}`, 14);
 }
 
-function image(src, size) {
-  return el('img', { class: 'icon', src, width: size, height: size, alt: '', draggable: 'false', 'aria-hidden': 'true' });
+// Part of the page itself, so icons never show up later than the text.
+const ready = new Map();
+
+export function drawIcon(name, size) {
+  if (!ready.has(name)) {
+    const holder = document.createElement('template');
+    holder.innerHTML = ICONS[name];
+    ready.set(name, holder.content.firstElementChild);
+  }
+  const svg = ready.get(name).cloneNode(true);
+  svg.setAttribute('class', 'icon');
+  svg.setAttribute('width', size);
+  svg.setAttribute('height', size);
+  return svg;
 }

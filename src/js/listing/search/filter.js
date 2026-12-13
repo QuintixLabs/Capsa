@@ -16,7 +16,7 @@ const KINDS = [
 ];
 
 // counts: how many of each kind are in this folder, like { video: 7, image: 2 }
-export function createTypeFilter({ base, counts, onChange }) {
+export function createTypeFilter({ counts, onChange }) {
   const present = KINDS.filter(([kind]) => counts[kind]);
   if (!present.length) return null;
 
@@ -29,7 +29,7 @@ export function createTypeFilter({ base, counts, onChange }) {
     'aria-expanded': 'false',
     title: 'Filter by type',
     'aria-label': 'Filter by type'
-  }, uiIcon(base, 'filter'), el('span', {}, 'Filter'), badge);
+  }, uiIcon('filter'), el('span', {}, 'Filter'), badge);
 
   const boxes = new Map();
   const options = present.map(([kind, label]) => {
@@ -42,7 +42,7 @@ export function createTypeFilter({ base, counts, onChange }) {
     });
     return el('label', { class: 'filter-option' },
       box,
-      icon(base, kind),
+      icon(kind),
       el('span', { class: 'filter-label' }, label),
       el('span', { class: 'filter-count' }, String(counts[kind])));
   });

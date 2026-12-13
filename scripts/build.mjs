@@ -15,6 +15,7 @@ import { scanDirectory, isIgnored } from './build/scan.mjs';
 import { renderPage } from './build/template.mjs';
 import { previewTags } from './build/preview.mjs';
 import { joinStyles } from './build/styles.mjs';
+import { readIcons } from './build/icons.mjs';
 import { writeFolderPages, copyTree, put, prune } from './build/output.mjs';
 import { paint, bold, grey } from './shared/log.mjs';
 import { buildWithNewest } from './update/auto.mjs';
@@ -76,7 +77,8 @@ async function build() {
   const ownFiles = countFolders(tree) + 3 // 404.html, favicon.ico, .nojekyll
     + (await countFiles(path.join(SRC_DIR, 'js'))) - (dev ? 0 : await countFiles(path.join(SRC_DIR, 'js', 'dev')))
     + (await countFiles(path.join(SRC_DIR, 'assets'))) - (await countFiles(path.join(SRC_DIR, 'assets', 'banners')))
-    - (await countFiles(path.join(SRC_DIR, 'assets', 'buttons'))) + 2; // capsa.css, manifest.json
+    - (await countFiles(path.join(SRC_DIR, 'assets', 'buttons'))) - (await countFiles(path.join(SRC_DIR, 'assets', 'icons')))
+    + 3; // capsa.css, icon-list.js, manifest.json
   const limits = checkLimits(host, files, { extraFiles: ownFiles, plan: config.plan });
   const report = limitReport(host, limits, { live });
   if (limits.errors.length) {
@@ -93,8 +95,10 @@ async function build() {
   await copyTree(path.join(SRC_DIR, 'js'), path.join(app, 'js'), out, (name) => !skip.includes(name));
   // Browsers only let it handle downloads from up here.
   await copyTree(path.join(SRC_DIR, 'js', 'listing', 'download', 'background.js'), path.join(app, 'sw.js'), out);
+  const icons = await readIcons();
+  await put(path.join(app, 'js', 'shared', 'icon-list.js'), `export default ${JSON.stringify(icons, null, 2)};\n`, out);
   await put(path.join(app, 'css', 'capsa.css'), await joinStyles({ dev }), out);
-  await copyTree(path.join(SRC_DIR, 'assets'), app, out, (name) => !['banners', 'buttons'].includes(name)); // those are for the README
+  await copyTree(path.join(SRC_DIR, 'assets'), app, out, (name) => !['banners', 'buttons', 'icons'].includes(name)); // the first two are for the README
   // Your own favicon.ico wins.
   if (!tree.children.some((child) => child.name === 'favicon.ico')) {
     await copyTree(path.join(SRC_DIR, 'assets', 'logos', 'background', 'favicon.ico'), path.join(DIST_DIR, 'favicon.ico'), out);
@@ -114,9 +118,8 @@ async function build() {
   await put(path.join(DIST_DIR, APP_DIR, 'manifest.json'), JSON.stringify(manifest), out);
 
   // 3. Put the page in every folder that has no index.html of its own.
-  const loader = await fs.readFile(path.join(SRC_DIR, 'assets', 'icons', 'ui', 'loading.svg'), 'utf8');
   const template = await fs.readFile(path.join(SRC_DIR, 'index.html'), 'utf8');
-  const pageFor = (folder, segments) => renderPage(template, { config, version, loader, preview: previewTags({ site: config.title, segments, folder }) });
+  const pageFor = (folder, segments) => renderPage(template, { config, version, icons, preview: previewTags({ site: config.title, segments, folder }) });
   const pageCount = await writeFolderPages(DIST_DIR, tree, pageFor, out);
   // Hosts show this page when something does not exist.
   await put(path.join(DIST_DIR, '404.html'), pageFor(), out);

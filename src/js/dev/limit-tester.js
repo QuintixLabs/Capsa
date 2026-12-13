@@ -9,8 +9,8 @@ import { createModal } from '../windows/modal.js';
 
 let modal = null;
 
-export function testLimits(base, samples = []) {
-  if (!modal) modal = build(base, samples);
+export function testLimits(samples = []) {
+  if (!modal) modal = build(samples);
   modal.open();
 }
 
@@ -22,7 +22,7 @@ function logLine(line) {
   return el('span', { class: `limit-line ${tone}` }, line);
 }
 
-function build(base, samples) {
+function build(samples) {
   const m = createModal({ className: 'limit-tester', labelledBy: 'limit-tester-title' });
   const hosts = [...new Set(samples.map((s) => s.host))];
   const body = el('div', { class: 'limit-cases' });
@@ -35,7 +35,7 @@ function build(base, samples) {
         el('div', { class: 'limit-case-head' },
           el('h3', {}, s.title),
           el('span', { class: `limit-result ${s.stops ? 'is-stop' : 'is-go'}` },
-            uiIcon(base, s.stops ? 'alert' : 'check'),
+            uiIcon(s.stops ? 'alert' : 'check'),
             s.stops ? 'Deploy stops' : 'Deploy goes ahead')),
         el('pre', { class: 'limit-log' }, s.lines.map(logLine)))));
   }
@@ -47,7 +47,7 @@ function build(base, samples) {
   m.dialog.append(
     el('header', { class: 'modal-header' },
       el('h2', { id: 'limit-tester-title', class: 'modal-title' }, 'What the build says at the limits'),
-      el('button', { type: 'button', class: 'icon-button', 'aria-label': 'Close', onclick: m.close }, uiIcon(base, 'close'))),
+      el('button', { type: 'button', class: 'icon-button', 'aria-label': 'Close', onclick: m.close }, uiIcon('close'))),
     tabs,
     el('p', { class: 'limit-note' },
       'This shows up in the host’s build log (and your terminal). When a deploy stops, your live site stays on the last version that worked.'),

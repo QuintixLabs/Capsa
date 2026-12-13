@@ -4,20 +4,20 @@
 // ============================================================
 
 import { el } from '../shared/dom.js';
-import { uiIcon } from '../shared/icons.js';
+import { drawIcon, uiIcon } from '../shared/icons.js';
 import { testNotifications } from './toast-tester.js';
 import { testStorageBar } from './storage-tester.js';
 import { testLimits } from './limit-tester.js';
 import { testLoader } from './loader-tester.js';
 
-export function addDevToolbox(base, manifest = {}) {
+export function addDevToolbox(manifest = {}) {
   const links = document.querySelector('.footer-links');
   if (!links) return;
 
   const tools = [
-    ['bell', 'Test notifications', () => testNotifications(base)],
+    ['bell', 'Test notifications', () => testNotifications()],
     ['meter', 'Test storage bar', () => testStorageBar()],
-    ['alert', 'Test limit messages', () => testLimits(base, manifest.devLimits)],
+    ['alert', 'Test limit messages', () => testLimits(manifest.devLimits)],
     ['loading', 'Test loader', () => testLoader()]
   ];
 
@@ -28,7 +28,7 @@ export function addDevToolbox(base, manifest = {}) {
       class: 'dev-menu-item',
       role: 'menuitem',
       onclick: () => { setOpen(false); run(); }
-    }, uiIcon(base, icon), el('span', {}, label))));
+    }, uiIcon(icon), el('span', {}, label))));
 
   const button = el('button', {
     type: 'button',
@@ -38,7 +38,7 @@ export function addDevToolbox(base, manifest = {}) {
     'aria-haspopup': 'menu',
     'aria-expanded': 'false',
     onclick: () => setOpen(menu.hidden || menu.classList.contains('is-closing'))
-  }, el('img', { src: `${base}_capsa/icons/footer/toolbox.svg`, width: 16, height: 16, alt: '', draggable: 'false' }));
+  }, drawIcon('footer/toolbox', 16));
 
   const root = el('div', { class: 'dev-toolbox' }, button, menu);
   links.prepend(root);

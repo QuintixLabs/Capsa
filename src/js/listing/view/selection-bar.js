@@ -7,16 +7,16 @@ import { el } from '../../shared/dom.js';
 import { uiIcon } from '../../shared/icons.js';
 import { formatBytes, plural } from '../../shared/format.js';
 
-export function createSelectionBar({ base, onDownload, onClear }) {
+export function createSelectionBar({ onDownload, onClear }) {
   const count = el('span', { class: 'selection-count' });
   const size = el('span', { class: 'selection-size' });
   const downloadLabel = el('span', {}, 'Download');
-  const download = el('button', { type: 'button', class: 'text-button', onclick: () => onDownload() }, uiIcon(base, 'download'), downloadLabel);
+  const download = el('button', { type: 'button', class: 'text-button', onclick: () => onDownload() }, uiIcon('download'), downloadLabel);
   const bar = el('div', { class: 'selection-bar', role: 'region', 'aria-label': 'Picked files' },
     el('div', { class: 'selection-info' }, count, size),
     el('div', { class: 'selection-actions' },
       download,
-      el('button', { type: 'button', class: 'icon-button', 'aria-label': 'Clear', title: 'Clear (Esc)', onclick: () => onClear() }, uiIcon(base, 'close'))));
+      el('button', { type: 'button', class: 'icon-button', 'aria-label': 'Clear', title: 'Clear (Esc)', onclick: () => onClear() }, uiIcon('close'))));
   document.body.append(bar);
 
   return {

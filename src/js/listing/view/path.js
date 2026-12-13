@@ -65,7 +65,7 @@ export function createCrumbs(segments, base) {
     trail.replaceChildren(...parts);
     menu.replaceChildren(...hidden.map(({ name, upTo }) =>
       el('a', { class: 'crumbs-menu-item', role: 'menuitem', href: hrefFor(base, segments.slice(0, upTo), true), 'data-nav': true, onclick: () => setOpen(false) },
-        icon(base, 'folder'), el('span', {}, name))));
+        icon('folder'), el('span', {}, name))));
     if (!hidden.length) menuButton = null;
   }
 

@@ -83,7 +83,7 @@ The numbers are for the free plans. Traffic is everything your visitors load, li
 | **Netlify** | ★★☆☆☆ | About 15 GB | 10 MB advised | 54,000 files per folder | Lots of space, but every time you add files, it uses some of your traffic. Your sites are paused when it runs out |
 | **Your own PC** | ★★☆☆☆ | Depends on your internet | No limit | Your disk | You control everything, but it has to stay online |
 
-Capsa's own files count too: a page for each folder, plus about 70 more. Hosts change their limits sometimes, so check theirs before you upload a lot.
+Capsa's own files count too: a page for each folder, plus about 45 more. Hosts change their limits sometimes, so check theirs before you upload a lot.
 
 If your files are on GitHub, keep your repo under 5 GB, whichever host you use. GitHub recommends that. Deleted files count too, but Capsa [cleans those up](#-faq) for you. If you need more space, use [From your PC](#-from-your-pc) instead, because those files never go to GitHub.
 
