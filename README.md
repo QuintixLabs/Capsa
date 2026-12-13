@@ -35,7 +35,7 @@ You don't need to keep a PC or server running, and you stay in control of your f
 |---|---|---|
 | **Cloudflare** | You want the best free plan | <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/QuintixLabs/Capsa"><img src="./src/assets/buttons/cloudflare.svg" alt="Deploy to Cloudflare" height="32"></a> |
 | **Vercel** | You have files over 25 MB | <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FQuintixLabs%2FCapsa&amp;build-command=npm%20run%20build&amp;output-directory=dist&amp;project-name=capsa&amp;repository-name=Capsa"><img src="./src/assets/buttons/vercel.svg" alt="Deploy with Vercel" height="32"></a> |
-| **GitHub Pages** | You don't want another account<br><sub>Make your copy **Public**, then in **Settings → Pages** set **Source** to **GitHub Actions**</sub> | <a href="https://github.com/new?template_owner=QuintixLabs&amp;template_name=Capsa&amp;name=Capsa"><img src="./src/assets/buttons/github-pages.svg" alt="Deploy to GitHub Pages" height="32"></a> |
+| **GitHub Pages** | You don't want another account<br><sub>Make your copy **Public** (not needed with GitHub Pro), then in **Settings → Pages** set **Source** to **GitHub Actions**</sub> | <a href="https://github.com/new?template_owner=QuintixLabs&amp;template_name=Capsa&amp;name=Capsa"><img src="./src/assets/buttons/github-pages.svg" alt="Deploy to GitHub Pages" height="32"></a> |
 | **Netlify** | You already use it, and your site is small | <a href="https://app.netlify.com/start/deploy?repository=https://github.com/QuintixLabs/Capsa"><img src="./src/assets/buttons/netlify.svg" alt="Deploy to Netlify" height="32"></a> |
 
 Not sure which one to pick? See [Best place to host](#-best-place-to-host).
