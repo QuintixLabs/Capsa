@@ -5,10 +5,11 @@
 
 import { hrefFor } from './router.js';
 
-export function createKeyboard({ app, base, router, selection, onSearch, onShortcuts, onCopy, onPreview }) {
+export function createKeyboard({ app, base, router, selection, onSearch, onShortcuts, onCopy }) {
   let segments = [];
   let active = null;
   let pointer = null; // last real mouse position
+  let resting = null; // where the mouse was when the arrow keys took over
   let usingKeyboard = false;
   let touching = false; // fingers don't hover, so they never highlight a row
 
@@ -37,16 +38,26 @@ export function createKeyboard({ app, base, router, selection, onSearch, onShort
     setActive(list[next], { scroll: true });
   }
 
+  function rowUnderPointer() {
+    const row = pointer && document.elementFromPoint(pointer.x, pointer.y)?.closest('tbody tr.row');
+    return row && app.contains(row) ? row : null;
+  }
+
   // Highlight whatever row is under the mouse right now.
   function followPointer() {
-    if (!pointer || usingKeyboard) return;
-    const row = document.elementFromPoint(pointer.x, pointer.y)?.closest('tbody tr.row');
-    setActive(row && app.contains(row) ? row : null);
+    if (pointer && !usingKeyboard) setActive(rowUnderPointer());
+  }
+
+  // The arrow keys keep their place until the mouse really goes to another row.
+  function mouseTakesOver() {
+    const bumped = resting && Math.hypot(pointer.x - resting.x, pointer.y - resting.y) < 8;
+    return !bumped && rowUnderPointer() !== null;
   }
 
   // Drop the Tab focus, so Enter opens the highlighted row.
   function startKeyboard() {
     usingKeyboard = true;
+    resting = pointer;
     const focused = document.activeElement;
     if (focused && focused !== document.body && !focused.matches('input, textarea, select')) focused.blur();
   }
@@ -72,6 +83,7 @@ export function createKeyboard({ app, base, router, selection, onSearch, onShort
     // Browsers sometimes send a mousemove without the mouse moving (after a scroll). Ignore those.
     if (pointer && pointer.x === event.clientX && pointer.y === event.clientY) return;
     pointer = { x: event.clientX, y: event.clientY };
+    if (usingKeyboard && !mouseTakesOver()) return;
     usingKeyboard = false;
     followPointer();
   });
@@ -116,7 +128,7 @@ export function createKeyboard({ app, base, router, selection, onSearch, onShort
     // A focused button (like a sort header) keeps Enter and Space for itself.
     if (target?.closest('button') && (event.key === 'Enter' || event.key === ' ')) return;
     // These need a highlighted row. Without one, Enter keeps doing what it normally does.
-    if (['Enter', 'ArrowRight', 'l', 'c', ' ', 'x'].includes(event.key) && !active) return;
+    if (['Enter', 'ArrowRight', 'l', 'c', 'x'].includes(event.key) && !active) return;
 
     switch (event.key) {
       case 'ArrowDown': case 'j': startKeyboard(); move(1); break;
@@ -125,7 +137,6 @@ export function createKeyboard({ app, base, router, selection, onSearch, onShort
       case 'End': startKeyboard(); setActive(rows().at(-1), { scroll: true }); break;
       case 'Enter': case 'ArrowRight': case 'l': active.querySelector('a.name')?.click(); break;
       case 'ArrowLeft': case 'h': case 'Backspace': goUp(); break;
-      case ' ': if (!onPreview(active)) return; break;
       case 'x': selection.toggle(active); break;
       case 'c': onCopy(active); break;
       case '/': onSearch(); break;
@@ -145,12 +156,13 @@ export function createKeyboard({ app, base, router, selection, onSearch, onShort
     // After every render. selectName highlights that row.
     reset(newSegments, selectName) {
       segments = newSegments;
-      active = null;
+      setActive(null);
       const keep = selectName != null && rows().find((row) => row.dataset.name === selectName);
       if (keep && touching) {
         keep.scrollIntoView({ block: 'nearest' });
       } else if (keep) {
         usingKeyboard = true;
+        resting = pointer;
         setActive(keep, { scroll: true });
       } else {
         followPointer();
