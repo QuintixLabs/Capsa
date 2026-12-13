@@ -49,6 +49,8 @@ async function build() {
   const { host, live } = detectHost({ configHost: config.host });
   const dev = process.argv.includes('--dev');
 
+  // Git drops empty folders, so no files/ means every file was deleted. The site has to go empty too.
+  if (config.folder === 'files') await fs.mkdir(filesDir, { recursive: true });
   if (!(await isDirectory(filesDir))) {
     throw new Error(`The files folder "${config.folder}" does not exist. Create it and put your files inside.`);
   }

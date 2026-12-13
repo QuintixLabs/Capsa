@@ -29,6 +29,10 @@ npm run build    # make the real site
 npm run preview  # look at it
 ```
 
+## Your own test files
+
+`.gitignore` doesn't skip `files/`, because people who push their copy from a PC need those files on GitHub. So every time you clone Capsa, first add the two lines from [Setup](/docs/contents/01_SETUP.md#add-some-files) to `.git/info/exclude`. Otherwise your own files can end up in the public repo.
+
 ## Working on dev
 
 Do all your work on `dev`, docs and README changes too. Never commit straight to `master`.

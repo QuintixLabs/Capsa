@@ -29,7 +29,12 @@ If you change `scripts/dev.mjs` or `scripts/serve.mjs`, stop it with `Ctrl+C` an
 
 ## Add some files
 
-Put anything you want in `files/`: pictures, videos, folders inside folders. Git ignores them, so they never end up in your pull request. Only `files/example/` is part of the repo.
+Put anything you want in `files/`: pictures, videos, folders inside folders. Only `files/example/` is part of the repo, so don't add yours to a pull request. To make Git skip them on your PC, add these two lines to `.git/info/exclude`:
+
+```
+/files/*
+!/files/example/
+```
 
 ## The toolbox
 

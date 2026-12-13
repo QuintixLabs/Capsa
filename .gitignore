@@ -3,7 +3,3 @@ dist/
 .wrangler/
 .vercel/
 .netlify/
-
-# Your files stay out of the repo. Only the example ships.
-/files/*
-!/files/example/

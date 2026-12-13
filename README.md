@@ -149,7 +149,7 @@ To turn it off, set [`autoCleanup`](capsa.config.json#L9) to `false`. To clean u
 <summary><strong>GitHub doesn't let me upload a file over 25 MB</strong></summary>
 <p></p>
 
-That's a limit of their website. Use Git on your PC for files up to 100 MB, and remove the two `files/` lines from `.gitignore` first.
+That's a limit of their website. Use Git on your PC for files up to 100 MB.
 
 </details>
 
