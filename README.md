@@ -75,15 +75,15 @@ To host it on your PC instead of Cloudflare, run `npm run build` and point your 
 
 ## 🏆 Best place to host
 
-The numbers are for the free plans.
+The numbers are for the free plans. Traffic is everything your visitors load, like pictures they open and videos they watch.
 
-| Host | Rating | Downloads | Biggest file | Space | Good to know |
+| Host | Rating | Monthly traffic | Biggest file | Space | Good to know |
 |---|:---:|---|---|---|---|
 | **Cloudflare** | ★★★★★ | Unlimited | 25 MB | 20,000 files | The best choice for most people. Videos and music get 100,000 requests a day |
-| **Vercel** | ★★★★☆ | 100 GB a month | 100 MB | About 10 GB | Better if you have big files |
-| **GitHub Pages** | ★★★☆☆ | 100 GB a month | 100 MB | 1 GB | One extra step, and your copy has to be public |
-| **Netlify** | ★★☆☆☆ | About 15 GB a month | 10 MB advised | 54,000 files per folder | Your site is paused when you use it up |
-| **Your own PC** | ★★☆☆☆ | As fast as your internet | No limit | Your disk | You control everything, but it has to stay on |
+| **Vercel** | ★★★★☆ | 100 GB | 100 MB | About 10 GB | Better if you have big files |
+| **GitHub Pages** | ★★★☆☆ | 100 GB | 100 MB | 1 GB | One extra step, and your copy has to be public |
+| **Netlify** | ★★☆☆☆ | About 15 GB | 10 MB advised | 54,000 files per folder | Your site is paused when you use it up |
+| **Your own PC** | ★★☆☆☆ | Depends on your internet | No limit | Your disk | You control everything, but it has to stay on |
 
 Capsa's own files count too: a page for each folder, plus about 70 more. Hosts change their limits sometimes, so check theirs before you upload a lot.
 
