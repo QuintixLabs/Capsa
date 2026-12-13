@@ -6,12 +6,15 @@
 
 import { createServer } from 'node:http';
 import { createReadStream, promises as fs } from 'node:fs';
+import { networkInterfaces } from 'node:os';
 import path from 'node:path';
 import { DIST_DIR } from './shared/paths.mjs';
 import { loadConfig } from './shared/config.mjs';
 import { bold, cyan } from './shared/log.mjs';
 
 const PORT = Number(process.env.PORT) || 4173;
+// Only this computer can open it. --lan lets others on your network in, like your phone.
+const LAN = process.argv.includes('--lan');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml',
@@ -33,7 +36,7 @@ createServer(async (req, res) => {
     pathname = pathname.slice(base.length);
 
     const filePath = path.join(DIST_DIR, pathname);
-    if (!filePath.startsWith(DIST_DIR)) return send(res, 403, 'Forbidden');
+    if (filePath !== DIST_DIR && !filePath.startsWith(DIST_DIR + path.sep)) return send(res, 403, 'Forbidden');
 
     const stats = await stat(filePath);
     if (stats?.isFile()) return serveFile(req, res, filePath, stats);
@@ -53,8 +56,10 @@ createServer(async (req, res) => {
   } catch (err) {
     send(res, 500, err.message);
   }
-}).listen(PORT, () => {
-  console.log(`\n  ${bold('Capsa preview:')} ${cyan(`http://localhost:${PORT}${base}`)}\n`);
+}).listen(PORT, LAN ? undefined : 'localhost', () => {
+  console.log(`\n  ${bold('Capsa preview:')} ${cyan(`http://localhost:${PORT}${base}`)}`);
+  for (const ip of LAN ? networkAddresses() : []) console.log(`  ${bold('On your network:')} ${cyan(`http://${ip}:${PORT}${base}`)}`);
+  console.log('');
 });
 
 // Range support so videos can be skipped through, like on a real host.
@@ -87,6 +92,10 @@ function listenForReloads(req, res) {
   res.write(': connected\n\n');
   tabs.add(res);
   req.on('close', () => tabs.delete(res));
+}
+
+function networkAddresses() {
+  return Object.values(networkInterfaces()).flat().filter((net) => net.family === 'IPv4' && !net.internal).map((net) => net.address);
 }
 
 async function stat(p) {

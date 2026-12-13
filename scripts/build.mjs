@@ -53,11 +53,15 @@ async function build() {
 
   // 1. Scan files/ into one tree.
   const files = [];
+  const links = [];
   const git = gitModifiedTimes(filesDir);
   const tree = await scanDirectory(filesDir, {
     modifiedTimes: git.times,
     onFile(fullPath, file) {
       files.push({ path: toPosix(path.relative(filesDir, fullPath)), size: file.size });
+    },
+    onLink(fullPath) {
+      links.push(toPosix(path.relative(filesDir, fullPath)));
     }
   });
   tree.name = '';
@@ -123,6 +127,9 @@ async function build() {
   console.log(`\n  ${bold(`Capsa v${version}`)}: ${files.length} files in ${pageCount} folders, ${grey(`built in ${Date.now() - started} ms`)}`);
   if (manifest.dev) console.log(grey('  Dev build: the toolbox is in the footer'));
   for (const line of report) console.log(`  ${paint(line)}`);
+  if (links.length) {
+    console.warn(`  ${paint(`Heads up: skipped ${links.join(', ')}, because links can point to private files. Copy the real files there instead.`)}`);
+  }
   if (git.shallow) {
     console.warn(`  ${paint('Heads up: this is a shallow git clone, so "Last modified" dates may all look the same.')}`);
   }

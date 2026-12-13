@@ -19,19 +19,20 @@ export function isListed(name) {
 }
 
 // A folder's size is everything inside it, its date is the newest file.
-export async function scanDirectory(dir, { modifiedTimes = new Map(), onFile } = {}) {
+export async function scanDirectory(dir, { modifiedTimes = new Map(), onFile, onLink } = {}) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   const children = [];
   let size = 0;
   let modified = 0;
 
   for (const entry of entries) {
-    if (!isListed(entry.name)) continue;
     const fullPath = path.join(dir, entry.name);
+    if (entry.isSymbolicLink() && !isIgnored(entry.name)) onLink?.(fullPath);
+    if (!isListed(entry.name)) continue;
 
     let node;
     if (entry.isDirectory()) {
-      node = await scanDirectory(fullPath, { modifiedTimes, onFile });
+      node = await scanDirectory(fullPath, { modifiedTimes, onFile, onLink });
     } else if (entry.isFile()) {
       const stats = await fs.stat(fullPath);
       const time = modifiedTimes.get(pathKey(fullPath)) ?? stats.mtimeMs;

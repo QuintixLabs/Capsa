@@ -18,13 +18,14 @@ export async function writeFolderPages(dir, folder, page, out) {
   return count;
 }
 
-// Skips files that did not change.
+// Skips files that did not change, and links, because those can point to private files.
 export async function copyTree(src, dest, out, keep = () => true) {
   const stats = await fs.stat(src);
   if (stats.isDirectory()) {
     await fs.mkdir(dest, { recursive: true });
-    for (const entry of await fs.readdir(src)) {
-      if (keep(entry)) await copyTree(path.join(src, entry), path.join(dest, entry), out, keep);
+    for (const entry of await fs.readdir(src, { withFileTypes: true })) {
+      if (entry.isSymbolicLink() || !keep(entry.name)) continue;
+      await copyTree(path.join(src, entry.name), path.join(dest, entry.name), out, keep);
     }
     return;
   }

@@ -25,6 +25,8 @@ npm run dev
 
 Open http://localhost:4173. When you save a change, Capsa builds again and the page reloads by itself.
 
+Only your own computer can open it. To try it on your phone too, run `npm run dev -- --lan` and open the address it prints.
+
 If you change `scripts/dev.mjs` or `scripts/serve.mjs`, stop it with `Ctrl+C` and run it again.
 
 ## Add some files
