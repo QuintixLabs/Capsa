@@ -40,7 +40,7 @@ You don't need to keep a PC or server running, and you stay in control of your f
 
 Not sure which one to pick? See [Best place to host](#-best-place-to-host).
 
-**2.** Open your copy on GitHub and go into the `files/` folder.
+**2.** Open your copy on GitHub and go into the [`files/`](files/) folder.
 
 **3.** Click **Add file → Upload files**, drop your files there and click **Commit changes**.
 
