@@ -77,13 +77,15 @@ The numbers are for the free plans. Traffic is everything your visitors load, li
 
 | Host | Rating | Monthly traffic | Biggest file | Space | Good to know |
 |---|:---:|---|---|---|---|
-| **Cloudflare** | ★★★★★ | Unlimited | 25 MB | 20,000 files | The best choice for most people. Videos and music get 100,000 requests a day |
+| **Cloudflare** | ★★★★★ | Unlimited | 25 MB | 20,000 files | The best choice for most people. Videos and music can be loaded 100,000 times a day |
 | **Vercel** | ★★★★☆ | 100 GB | 100 MB | No set limit | Better if you have big files |
-| **GitHub Pages** | ★★★☆☆ | 100 GB | 100 MB | 1 GB | One extra step, and your copy has to be public |
+| **GitHub Pages** | ★★★☆☆ | 100 GB | 100 MB | 1 GB | One extra step, and your repo has to be public |
 | **Netlify** | ★★☆☆☆ | About 15 GB | 10 MB advised | 54,000 files per folder | Lots of space, but every time you add files, it uses some of your traffic. Your sites are paused when it runs out |
 | **Your own PC** | ★★☆☆☆ | Depends on your internet | No limit | Your disk | You control everything, but it has to stay online |
 
-Capsa's own files count too: a page for each folder, plus about 70 more. GitHub recommends keeping your copy under 10 GB, and deleted files still count. Hosts change their limits sometimes, so check theirs before you upload a lot.
+Capsa's own files count too: a page for each folder, plus about 70 more. Hosts change their limits sometimes, so check theirs before you upload a lot.
+
+If your files are on GitHub, keep your repo under 10 GB, whichever host you use. GitHub recommends that, and deleted files still count.
 
 ## 🔄 Updating
 
