@@ -20,7 +20,6 @@ const MAX_OTHER_RESULTS = 30;
 // The folder page
 // ------------------------------------------------------------
 
-// files() returns this folder's files in the order shown.
 export function renderListing(root, options) {
   const { folder, segments, site, base, router, index, host, totals, selection, onRowsChanged } = options;
   const folderCount = folder.children.filter((child) => child.children).length;
@@ -129,10 +128,7 @@ export function renderListing(root, options) {
   // Every visible row you can pick, top to bottom (this folder, then other folders).
   selection.bind(() => [...table.querySelectorAll('tbody tr.row:not([data-parent])')].filter((row) => !row.hidden));
 
-  return {
-    searchBox,
-    files: () => sortedNodes.filter((node) => !node.children)
-  };
+  return { searchBox };
 }
 
 // ------------------------------------------------------------

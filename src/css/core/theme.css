@@ -37,7 +37,7 @@
   --width: 820px;
 
   --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  /* Only for showing text files in quick look: the system's own monospace font. */
+  /* Only for the build messages in the dev toolbox. */
   --font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   font-family: var(--font);

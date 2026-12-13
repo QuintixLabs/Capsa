@@ -18,7 +18,6 @@ const ORDER = [
   'listing/view/storage-bar.css',
   'listing/view/selection-bar.css',
   'windows/windows.css',
-  'windows/preview.css',
   'page/page.css',
   'page/toast.css'
 ];

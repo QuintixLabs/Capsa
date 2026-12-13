@@ -13,7 +13,6 @@ import { listFiles, downloadZip, saveUrl } from './listing/download/start.js';
 import { renderListing } from './listing/view/page.js';
 import { renderNotFound, renderError } from './page/error-pages.js';
 import { createShortcuts } from './windows/shortcuts.js';
-import { createPreview } from './windows/preview.js';
 import { createSelectionBar } from './listing/view/selection-bar.js';
 import { showRenderTime } from './page/load-time.js';
 import { toast, setToastBase } from './page/toast.js';
@@ -49,11 +48,6 @@ async function start() {
   const totals = { totalSize: tree.size, totalFiles: index.filter((entry) => !entry.node.children).length };
   const router = createRouter(base, render);
   const shortcuts = createShortcuts(base);
-  const preview = createPreview({
-    base,
-    onShow: (node) => setFileParam(node.name),
-    onClose: () => setFileParam(null)
-  });
   const bar = createSelectionBar({ base, onDownload: downloadPicked, onClear: () => selection.clear() });
   if (manifest.dev) {
     // Loaded only here: normal builds don't have the dev/ folder.
@@ -86,13 +80,7 @@ async function start() {
     selection,
     onSearch: () => listing?.searchBox.focus(),
     onShortcuts: () => shortcuts.toggle(),
-    onCopy: copyLink,
-    onPreview: (row) => {
-      const item = row.capsaItem;
-      if (!item || item.node.children) return false;
-      openPreview(item.node, item.parentSegments);
-      return true;
-    }
+    onCopy: copyLink
   });
   document.getElementById('shortcuts-button')?.addEventListener('click', () => shortcuts.toggle());
 
@@ -125,7 +113,6 @@ async function start() {
       const spot = popped ? spots.get(segments.join('/')) : null;
       keyboard.reset(segments, spot?.name ?? cameFrom(previous, segments));
       if (spot) window.scrollTo(0, spot.scrollY);
-      openFileFromUrl();
     } else {
       listing = null;
       selection.bind(() => []);
@@ -136,37 +123,6 @@ async function start() {
 
     previous = segments;
     showRenderTime(performance.now() - startedAt);
-  }
-
-  // ------------------------------------------------------------
-  // Quick look
-  // ------------------------------------------------------------
-
-  // Quick look (Space). Steps through this folder's files with ← and →.
-  function openPreview(node, parentSegments) {
-    const inThisFolder = parentSegments.join('/') === current.join('/');
-    const files = inThisFolder ? listing.files() : [node];
-    const items = files.map((file) => ({ node: file, url: hrefFor(base, [...parentSegments, file.name], false) }));
-    preview.open(items, Math.max(0, files.indexOf(node)));
-  }
-
-  // A shared link with ?file=name opens straight into the quick look.
-  function openFileFromUrl() {
-    const name = new URLSearchParams(location.search).get('file');
-    if (!name) {
-      if (preview.isOpen()) preview.close();
-      return;
-    }
-    const node = listing.files().find((file) => file.name === name);
-    if (node) openPreview(node, current);
-    else setFileParam(null);
-  }
-
-  function setFileParam(name) {
-    const url = new URL(location.href);
-    if (name) url.searchParams.set('file', name);
-    else url.searchParams.delete('file');
-    router.replace(url.pathname + url.search);
   }
 
   function urlOf({ node, parentSegments }) {

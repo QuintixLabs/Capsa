@@ -19,7 +19,6 @@ const GROUPS = [
     [['←', 'H', 'Backspace'], 'Go up a folder']
   ]],
   ['Files and search', [
-    [['Space'], 'Quick look at a file'],
     [['C'], 'Copy link'],
     [['/'], 'Search everywhere'],
     [['Tab'], 'Complete the path']

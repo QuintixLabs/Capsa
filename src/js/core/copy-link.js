@@ -13,7 +13,7 @@ export function copyLink(row) {
   copyUrl(link.getAttribute('href'), name, row.querySelector('.name-cell img.icon')?.getAttribute('src'));
 }
 
-export async function copyUrl(href, name, icon = null) {
+async function copyUrl(href, name, icon = null) {
   const url = new URL(href, location.origin).href;
   try {
     await writeText(url);
