@@ -60,69 +60,6 @@ npm run preview
 
 The finished site ends up in `dist/`, and `preview` shows it. This is what visitors get, so the toolbox isn't there. Don't edit anything in `dist/`, the next build replaces it.
 
-## Files from another folder
-
-Your files don't have to be in `files/`. Put the path of any folder in `capsa.config.json`:
-
-```json
-"folder": "D:/My media"
-```
-
-This only works when you build on your own PC, because hosts can't see your folders.
-
-## Capsa in a subfolder
-
-On your own server, Capsa can be part of another site, like `example.com/media/`. Tell it which folder that is in `capsa.config.json`:
-
-```json
-"base": "/media/"
-```
-
-GitHub Pages sets this by itself, and the other hosts don't need it.
-
-## Where things are
-
-```
-capsa.config.json       your settings
-files/                  your files (not committed)
-src/
-  index.html            the page template
-  css/                  same folders as js/, joined into one capsa.css when building
-  js/
-    main.js             starts everything
-    core/               the file list, opening folders, keyboard, picking, copying links
-    listing/
-      view/             the folder page: path, rows, storage bar, selection bar
-      search/           the search box and the Filter button
-      download/         makes zips while the browser downloads them
-    windows/            the keyboard shortcuts
-    page/               toasts, 404, load time
-    dev/                the dev toolbox, only in `npm run dev`
-    shared/             small helpers the other files use
-  assets/
-    logos/
-      transparent/      the symbol on its own (SVG and PNG)
-      background/       the symbol on its dark square: favicons and app icons
-    banners/            for the README
-    buttons/            the deploy buttons in the README
-    fonts/              Geist
-    icons/
-      general/          file and folder icons in the list
-      ui/               buttons and toasts (copy, close, download...)
-      footer/           keyboard, GitHub and Ko-fi icons
-scripts/
-  build.mjs             builds dist/
-  dev.mjs               builds, serves, and rebuilds when you save
-  serve.mjs             local preview
-  cleanup.mjs           removes old deleted files from a copy's history on GitHub
-  build/                reads your files, fills in the page, joins the CSS, writes dist/
-  hosts/                each host's limits, and the checks
-  shared/               config, paths, log colors
-  update/               auto updates and npm run update
-```
-
-If you add a CSS file, also add it to the list in `scripts/build/styles.mjs`. The build reminds you if you forget.
-
 ## If something goes wrong
 
 Build errors show in the terminal, in red. For the page, press `F12` to open the developer tools and look at the **Console**. Put what you find in your issue.
